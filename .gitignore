@@ -1,0 +1,11 @@
+node_modules/
+spindle
+results/
+__pycache__/
+*.pyc
+.DS_Store
+
+/lab-native/native-fixture
+/lab-native/gen/
+/lab-native/js/node_modules/
+/native/gen/
