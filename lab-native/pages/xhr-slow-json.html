@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>xhr-slow-json</title></head><body><p id="r"></p><script>const x=new XMLHttpRequest();x.open("GET","/pages/slow.json");x.onload=()=>{document.querySelector("#r").textContent=x.status+"|"+JSON.parse(x.responseText).value;};x.send();</script></body></html>

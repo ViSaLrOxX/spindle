@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>url-params</title></head><body><p id="q"></p><script>const u=new URL('item?id=42',location.href);document.querySelector('#q').textContent=u.searchParams.get('id')+' '+new URLSearchParams('a=1').get('a');document.body.setAttribute('data-done','1');</script></body></html>

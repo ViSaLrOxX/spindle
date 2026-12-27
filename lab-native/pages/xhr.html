@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>xhr</title></head><body><p id="x"></p><script>const r=new XMLHttpRequest();r.open('GET','xhr.json');r.onload=()=>{document.querySelector('#x').textContent=JSON.parse(r.responseText).v;document.body.setAttribute('data-done','1');};r.send();</script></body></html>

@@ -1,0 +1,3 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>text-whitespace</title></head><body><p id="a">  Price
+	  £9.50  </p><div id="b"><span>one</span> <span>two</span>
+<span>three</span></div><script>document.querySelector('#a').textContent=document.querySelector('#a').textContent.trim();document.querySelector('#b').textContent=Array.from(document.querySelectorAll('#b span')).map(s=>s.textContent).join('+');document.body.setAttribute('data-done','1');</script></body></html>

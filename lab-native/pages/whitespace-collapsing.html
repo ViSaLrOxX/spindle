@@ -1,0 +1,2 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>whitespace-collapsing</title></head><body><p id="a">alpha    beta
+	gamma</p><p id="b" style="white-space:pre">alpha    beta</p><p id="r"></p><script>const a=document.querySelector("#a").textContent,b=document.querySelector("#b").textContent;document.querySelector("#r").textContent=[a.includes("    ")?"spaces":"collapsed",b.includes("    ")?"spaces":"collapsed",getComputedStyle(document.querySelector("#b")).whiteSpace].join("|");</script></body></html>

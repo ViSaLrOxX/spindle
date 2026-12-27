@@ -1,0 +1,2 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>textarea-value</title></head><body><textarea id="t" rows="3">line one
+line two</textarea><p id="r"></p><script>const t=document.querySelector("#t");const before=t.value;t.value="changed";document.querySelector("#r").textContent=[before.split("\n").length,t.value,t.defaultValue.split("\n").length,t.rows,t.textContent.length>0].join("|");</script></body></html>
