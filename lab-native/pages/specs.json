@@ -1,0 +1,851 @@
+{
+  "anchor-url-resolution": {
+    "r": "#r"
+  },
+  "anchors-list": {
+    "r": "#r"
+  },
+  "api-abort-fetch": {
+    "r": "#r"
+  },
+  "api-base64": {
+    "r": "#r"
+  },
+  "api-custom-event": {
+    "r": "#r"
+  },
+  "api-date-parse": {
+    "r": "#r"
+  },
+  "api-intl-number": {
+    "r": "#r"
+  },
+  "api-microtask-order": {
+    "r": "#r"
+  },
+  "api-structuredclone": {
+    "r": "#r"
+  },
+  "api-textcodec": {
+    "r": "#r"
+  },
+  "api-urlsearchparams": {
+    "r": "#r"
+  },
+  "appearance-none": {
+    "r": "#r"
+  },
+  "aria-role-mapping": {
+    "r": "#r"
+  },
+  "aria-state": {
+    "r": "#r"
+  },
+  "attr-reflection": {
+    "r": "#r"
+  },
+  "attribute-reflection": {
+    "r": "#r"
+  },
+  "attribute-selectors": {
+    "r": "#r"
+  },
+  "autofocus-active-element": {
+    "r": "#r"
+  },
+  "background-shorthand": {
+    "r": "#r"
+  },
+  "base-href-resolution": {
+    "r": "#r"
+  },
+  "bdo-directionality": {
+    "r": "#r"
+  },
+  "before-counters-content": {
+    "r": "#r"
+  },
+  "blob-reader": {
+    "r": "#r"
+  },
+  "blockquote-cite": {
+    "r": "#r"
+  },
+  "border-radius-elliptical": {
+    "r": "#r"
+  },
+  "border-radius-shadow": {
+    "r": "#r"
+  },
+  "border-sides-shorthand": {
+    "r": "#r"
+  },
+  "canvas-context": {
+    "r": "#r"
+  },
+  "canvas-draw": {
+    "r": "#r"
+  },
+  "checkbox-radio": {
+    "r": "#r"
+  },
+  "class-dataset": {
+    "b": "#card.on.hot b"
+  },
+  "classlist-toggle-replace": {
+    "r": "#r"
+  },
+  "clipboard-api": {
+    "r": "#r"
+  },
+  "clock": {
+    "n": "#n"
+  },
+  "clock-now": {
+    "r": "#r"
+  },
+  "clone-node-deep": {
+    "r": "#r"
+  },
+  "colour-forms": {
+    "r": "#r"
+  },
+  "computed-inherit": {
+    "r": "#r"
+  },
+  "computed-style": {
+    "r": "#r"
+  },
+  "conditional-render": {
+    "r": "#r"
+  },
+  "contenteditable-text": {
+    "r": "#r"
+  },
+  "cookie-read": {
+    "r": "#r"
+  },
+  "css-border": {
+    "r": "#r"
+  },
+  "css-box-sizing": {
+    "r": "#r"
+  },
+  "css-cascade": {
+    "r": "#r"
+  },
+  "css-counters": {
+    "r": "#r"
+  },
+  "css-em": {
+    "r": "#r"
+  },
+  "css-float": {
+    "r": "#r"
+  },
+  "css-generated": {
+    "r": "#r"
+  },
+  "css-grid-computed": {
+    "r": "#r"
+  },
+  "css-import-sheet": {
+    "r": "#r"
+  },
+  "css-important": {
+    "r": "#r"
+  },
+  "css-inherit-keyword": {
+    "r": "#r"
+  },
+  "css-inheritance-chain": {
+    "r": "#r"
+  },
+  "css-letter-spacing": {
+    "r": "#r"
+  },
+  "css-list-style": {
+    "r": "#r"
+  },
+  "css-minmax": {
+    "r": "#r"
+  },
+  "css-modules": {
+    "r": "#r"
+  },
+  "css-offsets": {
+    "r": "#r"
+  },
+  "css-overflow": {
+    "r": "#r"
+  },
+  "css-percent": {
+    "r": "#r"
+  },
+  "css-position": {
+    "r": "#r"
+  },
+  "css-shorthand": {
+    "r": "#r"
+  },
+  "css-specificity": {
+    "r": "#r"
+  },
+  "css-specificity-tie": {
+    "r": "#r"
+  },
+  "css-specificity2": {
+    "r": "#r"
+  },
+  "css-text-transform": {
+    "r": "#r"
+  },
+  "css-transform": {
+    "r": "#r"
+  },
+  "css-variable": {
+    "r": "#r"
+  },
+  "css-zindex": {
+    "r": "#r"
+  },
+  "cursor-form-controls": {
+    "r": "#r"
+  },
+  "cursor-pointer-events": {
+    "r": "#r"
+  },
+  "custom-element": {
+    "em": "user-badge em"
+  },
+  "custom-element-lifecycle": {
+    "r": "#r"
+  },
+  "custom-event-flags": {
+    "r": "#r"
+  },
+  "custom-property-fallback": {
+    "r": "#r"
+  },
+  "custom-property-scope": {
+    "r": "#r"
+  },
+  "custom-props-fallback": {
+    "r": "#r"
+  },
+  "dataset-casing": {
+    "r": "#r"
+  },
+  "definition-list": {
+    "r": "#r"
+  },
+  "delegated-events": {
+    "r": "#r"
+  },
+  "details-summary": {
+    "r": "#r"
+  },
+  "details-toggle": {
+    "r": "#r"
+  },
+  "dialog-showmodal": {
+    "r": "#r"
+  },
+  "document-write": {
+    "w": "#w"
+  },
+  "dom-classlist": {
+    "r": "#r"
+  },
+  "dom-custom-element": {
+    "r": "#r"
+  },
+  "dom-dataset": {
+    "r": "#r"
+  },
+  "dom-details": {
+    "r": "#r"
+  },
+  "dom-events": {
+    "out": "output"
+  },
+  "dom-fieldset": {
+    "r": "#r"
+  },
+  "dom-fragment": {
+    "r": "#r"
+  },
+  "dom-indeterminate": {
+    "r": "#r"
+  },
+  "dom-matches": {
+    "r": "#r"
+  },
+  "dom-mutation-attrs": {
+    "r": "#r"
+  },
+  "dom-named-access": {
+    "r": "#r"
+  },
+  "dom-named-globals": {
+    "r": "#r"
+  },
+  "dom-nodes": {
+    "r": "#r"
+  },
+  "dom-optgroup": {
+    "r": "#r"
+  },
+  "dom-range": {
+    "r": "#r"
+  },
+  "dom-replace": {
+    "r": "#r"
+  },
+  "dom-scrolltop": {
+    "r": "#r"
+  },
+  "dom-selection": {
+    "r": "#r"
+  },
+  "dom-svg": {
+    "r": "#r"
+  },
+  "dom-table-rows": {
+    "r": "#r"
+  },
+  "dom-template": {
+    "r": "#r"
+  },
+  "domparser-html": {
+    "r": "#r"
+  },
+  "dynamic-import": {
+    "r": "#r"
+  },
+  "entity-text": {
+    "b": "#b"
+  },
+  "error-properties": {
+    "r": "#r"
+  },
+  "es-modules": {
+    "m": "#m"
+  },
+  "event-capture-bubble": {
+    "r": "#r"
+  },
+  "event-delegation": {
+    "r": "#r"
+  },
+  "fetch-headers-json": {
+    "r": "#r"
+  },
+  "fetch-json": {
+    "name": "#name",
+    "stock": "#stock"
+  },
+  "fetch-missing": {
+    "s": "#s",
+    "t": "#t"
+  },
+  "fieldset-disabled": {
+    "r": "#r"
+  },
+  "fieldset-legend-render": {
+    "r": "#r"
+  },
+  "filter-computed": {
+    "r": "#r"
+  },
+  "first-line-pseudo": {
+    "r": "#r"
+  },
+  "flex-computed": {
+    "r": "#r"
+  },
+  "float-clear": {
+    "r": "#r"
+  },
+  "focus-blur-events": {
+    "r": "#r"
+  },
+  "focus-pseudo-classes": {
+    "r": "#r"
+  },
+  "font-shorthand-expansion": {
+    "r": "#r"
+  },
+  "form-attrs": {
+    "r": "#r"
+  },
+  "form-data-serialize": {
+    "r": "#r"
+  },
+  "form-elements-named": {
+    "r": "#r"
+  },
+  "form-enctype-variants": {
+    "r": "#r"
+  },
+  "form-submit": {
+    "r": "#r"
+  },
+  "form-validation": {
+    "r": "#r"
+  },
+  "form-validation2": {
+    "r": "#r"
+  },
+  "form-values": {
+    "r": "#r"
+  },
+  "get-elements-by-name": {
+    "r": "#r"
+  },
+  "gradient-decline": {
+    "r": "#r"
+  },
+  "grid-computed-tracks": {
+    "r": "#r"
+  },
+  "hashchange-event": {
+    "r": "#r"
+  },
+  "history-api": {
+    "r": "#r"
+  },
+  "history-nav": {
+    "r": "#r"
+  },
+  "hr-br-handling": {
+    "r": "#r"
+  },
+  "html-entities-text": {
+    "r": "#r"
+  },
+  "iframe-content": {
+    "r": "#r"
+  },
+  "image-alt": {
+    "r": "#r"
+  },
+  "image-alt-loading": {
+    "r": "#r"
+  },
+  "img-size": {
+    "r": "#r"
+  },
+  "important-vs-inline": {
+    "r": "#r"
+  },
+  "inline-handler": {
+    "o": "#o"
+  },
+  "inline-handler-created": {
+    "r": "#r"
+  },
+  "inner-html": {
+    "second": "tr:nth-child(2) .q",
+    "table": "#app table"
+  },
+  "inner-text": {
+    "r": "#r"
+  },
+  "inner-text-whitespace": {
+    "r": "#r"
+  },
+  "input-date-time-values": {
+    "r": "#r"
+  },
+  "input-pattern-validation": {
+    "r": "#r"
+  },
+  "insert-adjacent-html": {
+    "r": "#r"
+  },
+  "intersection-observer": {
+    "r": "#r"
+  },
+  "intl": {
+    "p": "#p"
+  },
+  "intl-datetime": {
+    "r": "#r"
+  },
+  "intl-default-locale": {
+    "r": "#r"
+  },
+  "invalid-valid-selectors": {
+    "r": "#r"
+  },
+  "jquery": {
+    "first": "#u li.first",
+    "n": "#n",
+    "new": "li.new"
+  },
+  "json-error": {
+    "r": "#r"
+  },
+  "json-ld": {
+    "r": "#r"
+  },
+  "keyboard-event-props": {
+    "r": "#r"
+  },
+  "label-control-association": {
+    "r": "#r"
+  },
+  "lang-dir-reflection": {
+    "r": "#r"
+  },
+  "layout-flow": {
+    "r": "#r"
+  },
+  "layout-rect": {
+    "r": "#r"
+  },
+  "layout-scroll": {
+    "r": "#r"
+  },
+  "layout-width": {
+    "r": "#r"
+  },
+  "link-stylesheet": {
+    "r": "#r"
+  },
+  "list-render": {
+    "count": "#count",
+    "last": "#list li:last-child"
+  },
+  "list-style-position": {
+    "r": "#r"
+  },
+  "live-collection": {
+    "r": "#r"
+  },
+  "load-event": {
+    "s": "#s"
+  },
+  "many-nodes": {
+    "r": "#r"
+  },
+  "matchmedia-width": {
+    "r": "#r"
+  },
+  "media-hover-orientation": {
+    "r": "#r"
+  },
+  "media-light-sheet-only": {
+    "r": "#r"
+  },
+  "media-prefers-light": {
+    "r": "#r"
+  },
+  "media-queries-sheet": {
+    "r": "#r"
+  },
+  "media-query": {
+    "r": "#r"
+  },
+  "microtasks": {
+    "t": "#t"
+  },
+  "module-order": {
+    "r": "#r"
+  },
+  "mouse-event-coords": {
+    "r": "#r"
+  },
+  "mutation-observer": {
+    "seen": "#seen"
+  },
+  "mutation-order": {
+    "r": "#r"
+  },
+  "nested-lists": {
+    "r": "#r"
+  },
+  "nested-selectors": {
+    "r": "#r"
+  },
+  "nested-table": {
+    "r": "#r"
+  },
+  "nth-of-type-selectors": {
+    "r": "#r"
+  },
+  "number-rounding": {
+    "r": "#r"
+  },
+  "object-fit-position": {
+    "r": "#r"
+  },
+  "ol-start-reversed": {
+    "r": "#r"
+  },
+  "optgroup-labels": {
+    "r": "#r"
+  },
+  "outline-shorthand": {
+    "r": "#r"
+  },
+  "output-element-value": {
+    "r": "#r"
+  },
+  "pointer-event-api": {
+    "r": "#r"
+  },
+  "popstate-event": {
+    "r": "#r"
+  },
+  "position-offsets": {
+    "r": "#r"
+  },
+  "position-sticky": {
+    "r": "#r"
+  },
+  "position-sticky-fixed": {
+    "r": "#r"
+  },
+  "pre-code-whitespace": {
+    "r": "#r"
+  },
+  "preact-module": {
+    "t": "#root .t"
+  },
+  "progress-meter-attrs": {
+    "r": "#r"
+  },
+  "proxy-reflect": {
+    "r": "#r"
+  },
+  "pseudo-after-content": {
+    "r": "#r"
+  },
+  "pseudo-child": {
+    "r": "#r"
+  },
+  "pseudo-content": {
+    "r": "#r"
+  },
+  "raf-order": {
+    "r": "#r"
+  },
+  "range-number-values": {
+    "r": "#r"
+  },
+  "react": {
+    "h": "#root h2",
+    "last": "#root li:last-child"
+  },
+  "react-hydrated": {
+    "h": "#root",
+    "r": "#count"
+  },
+  "ready-state-scripts": {
+    "r": "#r"
+  },
+  "regex-modern": {
+    "r": "#r"
+  },
+  "relative-units": {
+    "r": "#r"
+  },
+  "replace-children": {
+    "r": "#r"
+  },
+  "resize-innerwidth": {
+    "r": "#r"
+  },
+  "ruby-annotation": {
+    "r": "#r"
+  },
+  "script-error": {
+    "a": "#a",
+    "b": "#b"
+  },
+  "script-order": {
+    "r": "#r"
+  },
+  "script-types": {
+    "a": "#a",
+    "b": "#b"
+  },
+  "script-uncaught": {
+    "r": "#r"
+  },
+  "scroll-into-view": {
+    "r": "#r"
+  },
+  "scroll-metrics": {
+    "r": "#r"
+  },
+  "scroll-top-clamp": {
+    "r": "#r"
+  },
+  "select-multi": {
+    "r": "#r"
+  },
+  "select-multiple": {
+    "r": "#r"
+  },
+  "select-multiple-value": {
+    "r": "#r"
+  },
+  "select-required-disabled": {
+    "r": "#r"
+  },
+  "shadow-dom": {
+    "r": "#r"
+  },
+  "shorthand-expansion": {
+    "r": "#r"
+  },
+  "stop-propagation": {
+    "r": "#r"
+  },
+  "storage": {
+    "r": "#r"
+  },
+  "storage-api": {
+    "r": "#r"
+  },
+  "style-media-attribute": {
+    "r": "#r"
+  },
+  "stylesheet-type": {
+    "r": "#r"
+  },
+  "sub-sup-text": {
+    "r": "#r"
+  },
+  "submit-event": {
+    "r": "#r"
+  },
+  "supports-rule": {
+    "r": "#r"
+  },
+  "svg-bbox": {
+    "r": "#r"
+  },
+  "tab-size-writing-mode": {
+    "r": "#r"
+  },
+  "table-body": {
+    "r": "#r"
+  },
+  "table-cell-row-index": {
+    "r": "#r"
+  },
+  "table-cellpadding": {
+    "r": "#r"
+  },
+  "table-collapse-layout": {
+    "r": "#r"
+  },
+  "table-colspan-mid": {
+    "r": "#r"
+  },
+  "table-headers": {
+    "r": "#r"
+  },
+  "table-rowspan-sections": {
+    "r": "#r"
+  },
+  "table-spans": {
+    "r": "#r"
+  },
+  "template-clone": {
+    "o": "#o",
+    "y": "#o li:nth-child(2)"
+  },
+  "template-content": {
+    "r": "#r"
+  },
+  "template-content-clone": {
+    "r": "#r"
+  },
+  "text-decoration-expansion": {
+    "r": "#r"
+  },
+  "text-indent-vertical-align": {
+    "r": "#r"
+  },
+  "text-shadow": {
+    "r": "#r"
+  },
+  "text-transform-spacing": {
+    "r": "#r"
+  },
+  "text-update": {
+    "price": "#price",
+    "status": "#status[data-ready]"
+  },
+  "text-whitespace": {
+    "a": "#a",
+    "b": "#b"
+  },
+  "textarea-default-selection": {
+    "r": "#r"
+  },
+  "textarea-value": {
+    "r": "#r"
+  },
+  "timers": {
+    "t": "#t"
+  },
+  "title-meta-reflection": {
+    "r": "#r"
+  },
+  "transition-computed": {
+    "r": "#r"
+  },
+  "transition-transform": {
+    "r": "#r"
+  },
+  "unicode-text": {
+    "b": "#b"
+  },
+  "url-params": {
+    "q": "#q"
+  },
+  "url-resolution": {
+    "r": "#r"
+  },
+  "viewport-constant": {
+    "r": "#r"
+  },
+  "viewport-width": {
+    "r": "#r"
+  },
+  "vue": {
+    "parts": "#app",
+    "title": "#app h2"
+  },
+  "vue-scoped": {
+    "r": "#r"
+  },
+  "websocket-open": {
+    "r": "#r"
+  },
+  "white-space-overflow": {
+    "r": "#r"
+  },
+  "whitespace-collapsing": {
+    "r": "#r"
+  },
+  "widget-aria": {
+    "r": "#r"
+  },
+  "window-ready": {
+    "a": "#a",
+    "b": "#b"
+  },
+  "xhr": {
+    "x": "#x"
+  },
+  "xhr-slow-json": {
+    "r": "#r"
+  }
+}

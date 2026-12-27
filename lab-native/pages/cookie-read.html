@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>cookie-read</title></head><body><p id="r"></p><script>const raw=document.cookie;document.cookie="seen=1; path=/";document.querySelector("#r").textContent=[typeof raw,raw.length>0?"has":"empty",typeof document.cookie].join("|");</script></body></html>
