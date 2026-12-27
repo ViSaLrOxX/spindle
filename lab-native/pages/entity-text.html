@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>entity-text</title></head><body><p id="a">&lt;tag&gt; &amp; &quot;quoted&quot; &nbsp;end</p><p id="b"></p><script>document.querySelector('#b').textContent=document.querySelector('#a').textContent.replace(/\u00a0/g,'_');document.body.setAttribute('data-done','1');</script></body></html>

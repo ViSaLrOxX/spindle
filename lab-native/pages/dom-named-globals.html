@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>dom-named-globals</title></head><body><div id="unique">U</div><input name="field" value="v"><p id="r"></p><script>const byId=window.unique;const byName=window.field;document.querySelector("#r").textContent=(byId?byId.textContent:"none")+"|"+(byName?byName.value:"none")+"|"+(typeof byId);</script></body></html>
