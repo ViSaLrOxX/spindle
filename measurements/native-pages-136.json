@@ -1,0 +1,1236 @@
+{
+  "corpus_pages": 136,
+  "native_lane": 114,
+  "browser_lane": 22,
+  "correct_native": 110,
+  "correct_browser": 22,
+  "wrong": 0,
+  "reference_suspect": 3,
+  "note": "Four quarters of one corpus, each measured in its own process with the same binary and reference path.",
+  "detail": {
+    "anchors-list": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 36.02,
+      "blood_ms": 6.58,
+      "blood_correct": true
+    },
+    "api-abort-fetch": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 940.05,
+      "blood_ms": 9.28,
+      "blood_correct": true
+    },
+    "api-base64": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 28.38,
+      "blood_ms": 6.26,
+      "blood_correct": true
+    },
+    "api-custom-event": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 36.21,
+      "blood_ms": 7.64,
+      "blood_correct": true
+    },
+    "api-date-parse": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 41.56,
+      "blood_ms": 6.05,
+      "blood_correct": true
+    },
+    "api-intl-number": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 34.5,
+      "blood_ms": 7.6,
+      "blood_correct": true
+    },
+    "api-microtask-order": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 35.45,
+      "blood_ms": 6.98,
+      "blood_correct": true
+    },
+    "api-structuredclone": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 30.57,
+      "blood_ms": 9.54,
+      "blood_correct": true
+    },
+    "api-textcodec": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 37.83,
+      "blood_ms": 7.8,
+      "blood_correct": true
+    },
+    "api-urlsearchparams": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.86,
+      "blood_ms": 7.87,
+      "blood_correct": true
+    },
+    "aria-state": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 40.59,
+      "blood_ms": 9.02,
+      "blood_correct": true
+    },
+    "attr-reflection": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.3,
+      "blood_ms": 8.68,
+      "blood_correct": true
+    },
+    "attribute-selectors": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 31.55,
+      "blood_ms": 7.79,
+      "blood_correct": true
+    },
+    "canvas-draw": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 921.12,
+      "blood_ms": 9.95,
+      "blood_correct": true
+    },
+    "class-dataset": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 33.48,
+      "blood_ms": 6.22,
+      "blood_correct": true
+    },
+    "clock": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 976.18,
+      "blood_ms": 11.75,
+      "blood_correct": true
+    },
+    "computed-inherit": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 29.4,
+      "blood_ms": 22.14,
+      "blood_correct": true
+    },
+    "computed-style": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 45.7,
+      "blood_ms": 8.54,
+      "blood_correct": true
+    },
+    "conditional-render": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 28.31,
+      "blood_ms": 6.29,
+      "blood_correct": true
+    },
+    "css-border": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 34.05,
+      "blood_ms": 6.24,
+      "blood_correct": true
+    },
+    "css-box-sizing": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 30.82,
+      "blood_ms": 31.71,
+      "blood_correct": true
+    },
+    "css-cascade": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 38.41,
+      "blood_ms": 17.38,
+      "blood_correct": true
+    },
+    "css-counters": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.59,
+      "blood_ms": 6.41,
+      "blood_correct": false
+    },
+    "css-em": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 45.43,
+      "blood_ms": 17.74,
+      "blood_correct": true
+    },
+    "css-float": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 31.09,
+      "blood_ms": 15.23,
+      "blood_correct": true
+    },
+    "css-generated": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 41.95,
+      "blood_ms": 7.94,
+      "blood_correct": true
+    },
+    "css-important": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 38.66,
+      "blood_ms": 7.62,
+      "blood_correct": true
+    },
+    "css-inherit-keyword": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.3,
+      "blood_ms": 7.71,
+      "blood_correct": true
+    },
+    "css-letter-spacing": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 33.58,
+      "blood_ms": 11.01,
+      "blood_correct": true
+    },
+    "css-list-style": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 40.03,
+      "blood_ms": 8.54,
+      "blood_correct": true
+    },
+    "css-minmax": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 28.5,
+      "blood_ms": 29.12,
+      "blood_correct": true
+    },
+    "css-modules": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 33.99,
+      "blood_ms": 7.31,
+      "blood_correct": true
+    },
+    "css-offsets": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 38.02,
+      "blood_ms": 16.39,
+      "blood_correct": true
+    },
+    "css-overflow": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 35.66,
+      "blood_ms": 8.94,
+      "blood_correct": true
+    },
+    "css-percent": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 37.86,
+      "blood_ms": 16.71,
+      "blood_correct": true
+    },
+    "css-position": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 30.57,
+      "blood_ms": 15.8,
+      "blood_correct": true
+    },
+    "css-shorthand": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 40.06,
+      "blood_ms": 7.52,
+      "blood_correct": true
+    },
+    "css-specificity": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.01,
+      "blood_ms": 10.56,
+      "blood_correct": true
+    },
+    "css-specificity2": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 34.81,
+      "blood_ms": 7.57,
+      "blood_correct": true
+    },
+    "css-text-transform": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 35.66,
+      "blood_ms": 8.48,
+      "blood_correct": true
+    },
+    "css-transform": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 931.82,
+      "blood_ms": 20.82,
+      "blood_correct": true
+    },
+    "css-variable": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 29.43,
+      "blood_ms": 7.13,
+      "blood_correct": true
+    },
+    "css-zindex": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 33.66,
+      "blood_ms": 6.95,
+      "blood_correct": true
+    },
+    "custom-element": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 44.41,
+      "blood_ms": 8.63,
+      "blood_correct": true
+    },
+    "delegated-events": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.05,
+      "blood_ms": 8.22,
+      "blood_correct": true
+    },
+    "details-summary": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 33.52,
+      "blood_ms": 7.34,
+      "blood_correct": true
+    },
+    "document-write": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 39.31,
+      "blood_ms": 7.03,
+      "blood_correct": true
+    },
+    "dom-classlist": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 37.44,
+      "blood_ms": 9.35,
+      "blood_correct": true
+    },
+    "dom-custom-element": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 51.21,
+      "blood_ms": 11.33,
+      "blood_correct": true
+    },
+    "dom-dataset": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.85,
+      "blood_ms": 9.53,
+      "blood_correct": true
+    },
+    "dom-details": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 40.76,
+      "blood_ms": 9.56,
+      "blood_correct": true
+    },
+    "dom-events": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 41.35,
+      "blood_ms": 15.93,
+      "blood_correct": true
+    },
+    "dom-fieldset": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 36.45,
+      "blood_ms": 7.2,
+      "blood_correct": true
+    },
+    "dom-fragment": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 31.81,
+      "blood_ms": 16.08,
+      "blood_correct": true
+    },
+    "dom-indeterminate": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.57,
+      "blood_ms": 11.69,
+      "blood_correct": true
+    },
+    "dom-matches": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.35,
+      "blood_ms": 6.49,
+      "blood_correct": true
+    },
+    "dom-mutation-attrs": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 34.17,
+      "blood_ms": 18.87,
+      "blood_correct": true
+    },
+    "dom-named-access": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 33.57,
+      "blood_ms": 17.11,
+      "blood_correct": true
+    },
+    "dom-named-globals": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 41.02,
+      "blood_ms": 7.21,
+      "blood_correct": true
+    },
+    "dom-nodes": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 33.65,
+      "blood_ms": 14.79,
+      "blood_correct": true
+    },
+    "dom-optgroup": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 36.49,
+      "blood_ms": 9.87,
+      "blood_correct": true
+    },
+    "dom-range": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 940.9,
+      "blood_ms": 15.0,
+      "blood_correct": true
+    },
+    "dom-replace": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 35.02,
+      "blood_ms": 7.25,
+      "blood_correct": true
+    },
+    "dom-scrolltop": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 934.72,
+      "blood_ms": 21.4,
+      "blood_correct": true
+    },
+    "dom-selection": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 939.81,
+      "blood_ms": 10.82,
+      "blood_correct": true
+    },
+    "dom-svg": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 945.4,
+      "blood_ms": 20.09,
+      "blood_correct": true
+    },
+    "dom-table-rows": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 943.78,
+      "blood_ms": 7.51,
+      "blood_correct": true
+    },
+    "dom-template": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 30.56,
+      "blood_ms": 6.21,
+      "blood_correct": true
+    },
+    "dynamic-import": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 33.43,
+      "blood_ms": 9.97,
+      "blood_correct": true
+    },
+    "entity-text": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 34.49,
+      "blood_ms": 8.13,
+      "blood_correct": true
+    },
+    "es-modules": {
+      "lane": "native",
+      "correct": null,
+      "reference_suspect": true,
+      "stable": true,
+      "ms": 37.6,
+      "blood_ms": 9.34,
+      "blood_correct": false
+    },
+    "fetch-json": {
+      "lane": "native",
+      "correct": null,
+      "reference_suspect": false,
+      "stable": false,
+      "ms": 44.92,
+      "blood_ms": 12.12,
+      "blood_correct": null
+    },
+    "fetch-missing": {
+      "lane": "native",
+      "correct": null,
+      "reference_suspect": true,
+      "stable": true,
+      "ms": 51.43,
+      "blood_ms": 8.49,
+      "blood_correct": false
+    },
+    "form-attrs": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 28.1,
+      "blood_ms": 6.49,
+      "blood_correct": true
+    },
+    "form-enctype-variants": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 38.57,
+      "blood_ms": 27.67,
+      "blood_correct": true
+    },
+    "form-submit": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.47,
+      "blood_ms": 6.51,
+      "blood_correct": true
+    },
+    "form-validation": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 34.2,
+      "blood_ms": 8.02,
+      "blood_correct": true
+    },
+    "form-validation2": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 30.11,
+      "blood_ms": 6.92,
+      "blood_correct": true
+    },
+    "form-values": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 39.72,
+      "blood_ms": 8.38,
+      "blood_correct": true
+    },
+    "history-api": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 939.71,
+      "blood_ms": 8.34,
+      "blood_correct": false
+    },
+    "history-nav": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 965.54,
+      "blood_ms": 11.56,
+      "blood_correct": true
+    },
+    "iframe-content": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 941.99,
+      "blood_ms": 19.83,
+      "blood_correct": false
+    },
+    "image-alt": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 34.95,
+      "blood_ms": 8.0,
+      "blood_correct": true
+    },
+    "img-size": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.54,
+      "blood_ms": 16.8,
+      "blood_correct": false
+    },
+    "inline-handler": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 33.44,
+      "blood_ms": 19.53,
+      "blood_correct": true
+    },
+    "inner-html": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 28.96,
+      "blood_ms": 6.31,
+      "blood_correct": true
+    },
+    "inner-text": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 31.16,
+      "blood_ms": 7.44,
+      "blood_correct": true
+    },
+    "intl": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 28.41,
+      "blood_ms": 6.16,
+      "blood_correct": true
+    },
+    "jquery": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 979.25,
+      "blood_ms": 12.09,
+      "blood_correct": null
+    },
+    "json-error": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 28.37,
+      "blood_ms": 10.82,
+      "blood_correct": true
+    },
+    "json-ld": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 28.7,
+      "blood_ms": 5.96,
+      "blood_correct": true
+    },
+    "layout-flow": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 970.17,
+      "blood_ms": 20.46,
+      "blood_correct": true
+    },
+    "layout-rect": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 952.29,
+      "blood_ms": 19.04,
+      "blood_correct": true
+    },
+    "layout-scroll": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 931.97,
+      "blood_ms": 18.28,
+      "blood_correct": true
+    },
+    "layout-width": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 40.7,
+      "blood_ms": 7.47,
+      "blood_correct": true
+    },
+    "link-stylesheet": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 37.79,
+      "blood_ms": 27.07,
+      "blood_correct": true
+    },
+    "list-render": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 43.72,
+      "blood_ms": 12.13,
+      "blood_correct": true
+    },
+    "live-collection": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 28.85,
+      "blood_ms": 7.71,
+      "blood_correct": true
+    },
+    "load-event": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 28.41,
+      "blood_ms": 6.52,
+      "blood_correct": true
+    },
+    "many-nodes": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 41.39,
+      "blood_ms": 6.66,
+      "blood_correct": true
+    },
+    "media-query": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 39.91,
+      "blood_ms": 7.76,
+      "blood_correct": true
+    },
+    "microtasks": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 34.62,
+      "blood_ms": 10.3,
+      "blood_correct": true
+    },
+    "mutation-observer": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 29.65,
+      "blood_ms": 8.61,
+      "blood_correct": true
+    },
+    "nested-lists": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 31.3,
+      "blood_ms": 14.12,
+      "blood_correct": true
+    },
+    "nested-selectors": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 35.25,
+      "blood_ms": 6.7,
+      "blood_correct": true
+    },
+    "nested-table": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.89,
+      "blood_ms": 17.93,
+      "blood_correct": true
+    },
+    "preact-module": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 943.11,
+      "blood_ms": 9.75,
+      "blood_correct": null
+    },
+    "pseudo-child": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 42.71,
+      "blood_ms": 6.99,
+      "blood_correct": true
+    },
+    "react": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 947.44,
+      "blood_ms": 9.16,
+      "blood_correct": null
+    },
+    "react-hydrated": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 41.67,
+      "blood_ms": 19.53,
+      "blood_correct": true
+    },
+    "script-error": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 917.96,
+      "blood_ms": 9.18,
+      "blood_correct": true
+    },
+    "script-order": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 31.21,
+      "blood_ms": 6.1,
+      "blood_correct": true
+    },
+    "script-types": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 30.76,
+      "blood_ms": 8.74,
+      "blood_correct": true
+    },
+    "script-uncaught": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 944.47,
+      "blood_ms": 11.41,
+      "blood_correct": true
+    },
+    "select-multi": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.78,
+      "blood_ms": 7.48,
+      "blood_correct": true
+    },
+    "shadow-dom": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 31.63,
+      "blood_ms": 9.03,
+      "blood_correct": true
+    },
+    "storage": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 44.94,
+      "blood_ms": 8.02,
+      "blood_correct": true
+    },
+    "stylesheet-type": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 37.41,
+      "blood_ms": 7.53,
+      "blood_correct": true
+    },
+    "table-body": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 40.66,
+      "blood_ms": 7.16,
+      "blood_correct": true
+    },
+    "table-colspan-mid": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 35.26,
+      "blood_ms": 7.85,
+      "blood_correct": true
+    },
+    "table-headers": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.65,
+      "blood_ms": 9.58,
+      "blood_correct": true
+    },
+    "table-rowspan-sections": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 34.42,
+      "blood_ms": 11.28,
+      "blood_correct": true
+    },
+    "table-spans": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 31.27,
+      "blood_ms": 6.23,
+      "blood_correct": true
+    },
+    "template-clone": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 40.72,
+      "blood_ms": 7.32,
+      "blood_correct": true
+    },
+    "text-update": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 31.82,
+      "blood_ms": 7.19,
+      "blood_correct": true
+    },
+    "text-whitespace": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.46,
+      "blood_ms": 9.54,
+      "blood_correct": true
+    },
+    "timers": {
+      "lane": "native",
+      "correct": null,
+      "reference_suspect": true,
+      "stable": true,
+      "ms": 29.75,
+      "blood_ms": 6.79,
+      "blood_correct": false
+    },
+    "unicode-text": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 29.57,
+      "blood_ms": 8.94,
+      "blood_correct": true
+    },
+    "url-params": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 30.93,
+      "blood_ms": 9.98,
+      "blood_correct": true
+    },
+    "url-resolution": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 46.72,
+      "blood_ms": 10.89,
+      "blood_correct": true
+    },
+    "viewport-width": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 951.67,
+      "blood_ms": 20.44,
+      "blood_correct": true
+    },
+    "vue": {
+      "lane": "browser",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 984.48,
+      "blood_ms": 12.46,
+      "blood_correct": true
+    },
+    "vue-scoped": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.24,
+      "blood_ms": 7.83,
+      "blood_correct": true
+    },
+    "widget-aria": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 32.21,
+      "blood_ms": 7.4,
+      "blood_correct": true
+    },
+    "window-ready": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 41.27,
+      "blood_ms": 7.75,
+      "blood_correct": true
+    },
+    "xhr": {
+      "lane": "native",
+      "correct": true,
+      "reference_suspect": false,
+      "stable": true,
+      "ms": 34.48,
+      "blood_ms": 15.82,
+      "blood_correct": true
+    }
+  }
+}

@@ -1,0 +1,738 @@
+{
+  "fixture": "loopback scripted inventory from Spindle bench/fixture.py",
+  "runs_per_mode": 21,
+  "medians": {
+    "extract_with_js": {
+      "wall_ms": 41.24824599966814,
+      "stages_ms": {
+        "cli setup": 11.685,
+        "page setup": 0.607,
+        "first byte": 1.571,
+        "bindings": 0.915,
+        "realm": 1.535,
+        "js parse": 0.168,
+        "js compile": 0.302,
+        "script": 3.594,
+        "extraction style": 1.801,
+        "extract": 0.501,
+        "page close": 0.578,
+        "io start": 0.987,
+        "io join": 0.307,
+        "total": 23.225
+      }
+    },
+    "extract_without_js": {
+      "wall_ms": 33.8379780005198,
+      "stages_ms": {
+        "cli setup": 12.473,
+        "page setup": 0.566,
+        "first byte": 1.399,
+        "extraction style": 2.177,
+        "extract": 1.102,
+        "page close": 0.702,
+        "io start": 1.008,
+        "io join": 0.247,
+        "total": 16.781
+      }
+    }
+  },
+  "trials": {
+    "extract_with_js": [
+      {
+        "wall_ms": 56.5630279998004,
+        "stages_us": {
+          "page setup": 652,
+          "first byte": 3338,
+          "realm": 1535,
+          "bindings": 915,
+          "js parse": 149,
+          "js compile": 329,
+          "script": 3362,
+          "extraction style": 1801,
+          "extract": 506,
+          "page close": 9622,
+          "io start": 1239,
+          "io join": 958,
+          "total": 35913,
+          "cli setup": 7305
+        }
+      },
+      {
+        "wall_ms": 39.21861400067428,
+        "stages_us": {
+          "page setup": 364,
+          "first byte": 1473,
+          "realm": 1415,
+          "bindings": 772,
+          "js parse": 159,
+          "js compile": 302,
+          "script": 9433,
+          "extraction style": 1712,
+          "extract": 467,
+          "page close": 545,
+          "io start": 871,
+          "io join": 319,
+          "total": 19874,
+          "cli setup": 14057
+        }
+      },
+      {
+        "wall_ms": 36.42156800015073,
+        "stages_us": {
+          "page setup": 495,
+          "first byte": 1248,
+          "realm": 1241,
+          "bindings": 2584,
+          "js parse": 958,
+          "js compile": 290,
+          "script": 10485,
+          "extraction style": 1656,
+          "extract": 465,
+          "page close": 578,
+          "io start": 786,
+          "io join": 338,
+          "total": 20568,
+          "cli setup": 11585
+        }
+      },
+      {
+        "wall_ms": 41.31865799990919,
+        "stages_us": {
+          "page setup": 5335,
+          "first byte": 1312,
+          "realm": 1323,
+          "bindings": 759,
+          "js parse": 144,
+          "js compile": 281,
+          "script": 9770,
+          "extraction style": 1529,
+          "extract": 511,
+          "page close": 571,
+          "io start": 1115,
+          "io join": 315,
+          "total": 25446,
+          "cli setup": 11637
+        }
+      },
+      {
+        "wall_ms": 34.904844999800844,
+        "stages_us": {
+          "page setup": 552,
+          "first byte": 1259,
+          "realm": 1370,
+          "bindings": 770,
+          "js parse": 166,
+          "js compile": 245,
+          "script": 2853,
+          "extraction style": 1610,
+          "extract": 444,
+          "page close": 513,
+          "io start": 1017,
+          "io join": 204,
+          "total": 19765,
+          "cli setup": 11282
+        }
+      },
+      {
+        "wall_ms": 37.72034900066501,
+        "stages_us": {
+          "page setup": 607,
+          "first byte": 1571,
+          "realm": 1442,
+          "bindings": 796,
+          "js parse": 161,
+          "js compile": 374,
+          "script": 3230,
+          "extraction style": 2169,
+          "extract": 727,
+          "page close": 749,
+          "io start": 994,
+          "io join": 229,
+          "total": 21013,
+          "cli setup": 12423
+        }
+      },
+      {
+        "wall_ms": 64.60441499984881,
+        "stages_us": {
+          "page setup": 8906,
+          "first byte": 2045,
+          "realm": 1577,
+          "bindings": 1195,
+          "js parse": 189,
+          "js compile": 374,
+          "script": 16714,
+          "extraction style": 2114,
+          "extract": 519,
+          "page close": 637,
+          "io start": 987,
+          "io join": 273,
+          "total": 40166,
+          "cli setup": 7198
+        }
+      },
+      {
+        "wall_ms": 46.85420000078011,
+        "stages_us": {
+          "page setup": 558,
+          "first byte": 2031,
+          "realm": 1783,
+          "bindings": 958,
+          "js parse": 164,
+          "js compile": 456,
+          "script": 3531,
+          "extraction style": 2352,
+          "extract": 696,
+          "page close": 791,
+          "io start": 1056,
+          "io join": 311,
+          "total": 23225,
+          "cli setup": 13791
+        }
+      },
+      {
+        "wall_ms": 43.37279399987892,
+        "stages_us": {
+          "page setup": 995,
+          "first byte": 1800,
+          "realm": 1521,
+          "bindings": 919,
+          "js parse": 168,
+          "js compile": 336,
+          "script": 4018,
+          "extraction style": 8570,
+          "extract": 492,
+          "page close": 621,
+          "io start": 8385,
+          "io join": 305,
+          "total": 30645,
+          "cli setup": 7634
+        }
+      },
+      {
+        "wall_ms": 35.66365299957397,
+        "stages_us": {
+          "page setup": 456,
+          "first byte": 1540,
+          "realm": 1431,
+          "bindings": 805,
+          "js parse": 173,
+          "js compile": 282,
+          "script": 3135,
+          "extraction style": 1648,
+          "extract": 504,
+          "page close": 514,
+          "io start": 847,
+          "io join": 307,
+          "total": 19343,
+          "cli setup": 11685
+        }
+      },
+      {
+        "wall_ms": 42.45559199989657,
+        "stages_us": {
+          "page setup": 618,
+          "first byte": 4131,
+          "realm": 1679,
+          "bindings": 1019,
+          "js parse": 175,
+          "js compile": 296,
+          "script": 3412,
+          "extraction style": 1708,
+          "extract": 469,
+          "page close": 553,
+          "io start": 969,
+          "io join": 305,
+          "total": 21258,
+          "cli setup": 12029
+        }
+      },
+      {
+        "wall_ms": 37.67198300010932,
+        "stages_us": {
+          "page setup": 580,
+          "first byte": 1367,
+          "realm": 1897,
+          "bindings": 6648,
+          "js parse": 176,
+          "js compile": 282,
+          "script": 9008,
+          "extraction style": 1678,
+          "extract": 501,
+          "page close": 537,
+          "io start": 984,
+          "io join": 349,
+          "total": 20935,
+          "cli setup": 12583
+        }
+      },
+      {
+        "wall_ms": 48.582409999653464,
+        "stages_us": {
+          "page setup": 673,
+          "first byte": 6485,
+          "realm": 1958,
+          "bindings": 878,
+          "js parse": 177,
+          "js compile": 387,
+          "script": 3594,
+          "extraction style": 2039,
+          "extract": 638,
+          "page close": 6363,
+          "io start": 973,
+          "io join": 613,
+          "total": 28052,
+          "cli setup": 13062
+        }
+      },
+      {
+        "wall_ms": 42.55554999963351,
+        "stages_us": {
+          "page setup": 736,
+          "first byte": 1812,
+          "realm": 1499,
+          "bindings": 835,
+          "js parse": 168,
+          "js compile": 288,
+          "script": 3390,
+          "extraction style": 7407,
+          "extract": 676,
+          "page close": 754,
+          "io start": 7081,
+          "io join": 312,
+          "total": 28825,
+          "cli setup": 7450
+        }
+      },
+      {
+        "wall_ms": 42.02990100020543,
+        "stages_us": {
+          "page setup": 799,
+          "first byte": 1579,
+          "realm": 1830,
+          "bindings": 884,
+          "js parse": 197,
+          "js compile": 308,
+          "script": 9908,
+          "extraction style": 1879,
+          "extract": 471,
+          "page close": 614,
+          "io start": 1367,
+          "io join": 238,
+          "total": 23899,
+          "cli setup": 13511
+        }
+      },
+      {
+        "wall_ms": 41.24824599966814,
+        "stages_us": {
+          "page setup": 613,
+          "first byte": 1453,
+          "realm": 1812,
+          "bindings": 1032,
+          "js parse": 177,
+          "js compile": 324,
+          "script": 3855,
+          "extraction style": 2213,
+          "extract": 591,
+          "page close": 744,
+          "io start": 1034,
+          "io join": 193,
+          "total": 23681,
+          "cli setup": 12964
+        }
+      },
+      {
+        "wall_ms": 45.47998500038375,
+        "stages_us": {
+          "page setup": 684,
+          "first byte": 1722,
+          "realm": 1769,
+          "bindings": 1007,
+          "js parse": 155,
+          "js compile": 401,
+          "script": 3617,
+          "extraction style": 7618,
+          "extract": 644,
+          "page close": 1007,
+          "io start": 917,
+          "io join": 422,
+          "total": 28312,
+          "cli setup": 7311
+        }
+      },
+      {
+        "wall_ms": 34.75641200020618,
+        "stages_us": {
+          "page setup": 518,
+          "first byte": 1266,
+          "realm": 1614,
+          "bindings": 1036,
+          "js parse": 189,
+          "js compile": 285,
+          "script": 3322,
+          "extraction style": 1572,
+          "extract": 457,
+          "page close": 512,
+          "io start": 905,
+          "io join": 364,
+          "total": 19985,
+          "cli setup": 11092
+        }
+      },
+      {
+        "wall_ms": 38.29098499954853,
+        "stages_us": {
+          "page setup": 476,
+          "first byte": 1828,
+          "realm": 1246,
+          "bindings": 729,
+          "js parse": 152,
+          "js compile": 240,
+          "script": 2864,
+          "extraction style": 7116,
+          "extract": 419,
+          "page close": 550,
+          "io start": 830,
+          "io join": 254,
+          "total": 23634,
+          "cli setup": 5232
+        }
+      },
+      {
+        "wall_ms": 40.104493999933766,
+        "stages_us": {
+          "page setup": 460,
+          "first byte": 1486,
+          "realm": 2093,
+          "bindings": 1287,
+          "js parse": 297,
+          "js compile": 5621,
+          "script": 9953,
+          "extraction style": 1459,
+          "extract": 399,
+          "page close": 479,
+          "io start": 1149,
+          "io join": 299,
+          "total": 21689,
+          "cli setup": 14596
+        }
+      },
+      {
+        "wall_ms": 35.531008999896585,
+        "stages_us": {
+          "page setup": 377,
+          "first byte": 1226,
+          "realm": 1305,
+          "bindings": 721,
+          "js parse": 160,
+          "js compile": 265,
+          "script": 2888,
+          "extraction style": 1594,
+          "extract": 413,
+          "page close": 505,
+          "io start": 840,
+          "io join": 291,
+          "total": 19065,
+          "cli setup": 12734
+        }
+      }
+    ],
+    "extract_without_js": [
+      {
+        "wall_ms": 35.910592000618635,
+        "stages_us": {
+          "page setup": 708,
+          "first byte": 1619,
+          "extraction style": 2461,
+          "extract": 1305,
+          "page close": 5815,
+          "io start": 1809,
+          "io join": 333,
+          "total": 18093,
+          "cli setup": 12973
+        }
+      },
+      {
+        "wall_ms": 33.9980580001793,
+        "stages_us": {
+          "page setup": 613,
+          "first byte": 1356,
+          "extraction style": 2242,
+          "extract": 1203,
+          "page close": 6506,
+          "io start": 1008,
+          "io join": 245,
+          "total": 16370,
+          "cli setup": 13084
+        }
+      },
+      {
+        "wall_ms": 35.537192999981926,
+        "stages_us": {
+          "page setup": 720,
+          "first byte": 1464,
+          "extraction style": 2177,
+          "extract": 944,
+          "page close": 586,
+          "io start": 1019,
+          "io join": 247,
+          "total": 19620,
+          "cli setup": 11671
+        }
+      },
+      {
+        "wall_ms": 32.40237899990461,
+        "stages_us": {
+          "page setup": 478,
+          "first byte": 1301,
+          "extraction style": 1846,
+          "extract": 963,
+          "page close": 627,
+          "io start": 795,
+          "io join": 311,
+          "total": 14575,
+          "cli setup": 13756
+        }
+      },
+      {
+        "wall_ms": 31.87314500064531,
+        "stages_us": {
+          "page setup": 366,
+          "first byte": 2500,
+          "extraction style": 1479,
+          "extract": 753,
+          "page close": 610,
+          "io start": 995,
+          "io join": 248,
+          "total": 15480,
+          "cli setup": 11841
+        }
+      },
+      {
+        "wall_ms": 40.32401699987531,
+        "stages_us": {
+          "page setup": 587,
+          "first byte": 1267,
+          "extraction style": 1682,
+          "extract": 8546,
+          "page close": 673,
+          "io start": 6398,
+          "io join": 249,
+          "total": 22586,
+          "cli setup": 5254
+        }
+      },
+      {
+        "wall_ms": 51.780761999907554,
+        "stages_us": {
+          "page setup": 750,
+          "first byte": 1728,
+          "extraction style": 2352,
+          "extract": 1301,
+          "page close": 1462,
+          "io start": 1238,
+          "io join": 364,
+          "total": 29156,
+          "cli setup": 16018
+        }
+      },
+      {
+        "wall_ms": 38.876982999681786,
+        "stages_us": {
+          "page setup": 678,
+          "first byte": 1765,
+          "extraction style": 2333,
+          "extract": 7655,
+          "page close": 896,
+          "io start": 1275,
+          "io join": 314,
+          "total": 18830,
+          "cli setup": 14880
+        }
+      },
+      {
+        "wall_ms": 32.06217100068898,
+        "stages_us": {
+          "page setup": 604,
+          "first byte": 1399,
+          "extraction style": 8148,
+          "extract": 1102,
+          "page close": 670,
+          "io start": 1050,
+          "io join": 247,
+          "total": 16502,
+          "cli setup": 11055
+        }
+      },
+      {
+        "wall_ms": 33.798722999563324,
+        "stages_us": {
+          "page setup": 615,
+          "first byte": 1451,
+          "extraction style": 6259,
+          "extract": 981,
+          "page close": 683,
+          "io start": 937,
+          "io join": 273,
+          "total": 17120,
+          "cli setup": 12473
+        }
+      },
+      {
+        "wall_ms": 35.997496000163665,
+        "stages_us": {
+          "page setup": 566,
+          "first byte": 1399,
+          "extraction style": 1748,
+          "extract": 9507,
+          "page close": 1432,
+          "io start": 1003,
+          "io join": 240,
+          "total": 19235,
+          "cli setup": 12728
+        }
+      },
+      {
+        "wall_ms": 30.73430600034044,
+        "stages_us": {
+          "page setup": 434,
+          "first byte": 1211,
+          "extraction style": 7685,
+          "extract": 984,
+          "page close": 660,
+          "io start": 890,
+          "io join": 260,
+          "total": 15274,
+          "cli setup": 11334
+        }
+      },
+      {
+        "wall_ms": 79.94085300015286,
+        "stages_us": {
+          "page setup": 651,
+          "first byte": 1522,
+          "extraction style": 2399,
+          "extract": 1432,
+          "page close": 7288,
+          "io start": 1323,
+          "io join": 161,
+          "total": 18669,
+          "cli setup": 14564
+        }
+      },
+      {
+        "wall_ms": 34.197660999780055,
+        "stages_us": {
+          "page setup": 532,
+          "first byte": 1557,
+          "extraction style": 1869,
+          "extract": 1039,
+          "page close": 6561,
+          "io start": 1010,
+          "io join": 148,
+          "total": 16406,
+          "cli setup": 13024
+        }
+      },
+      {
+        "wall_ms": 33.163048999995226,
+        "stages_us": {
+          "page setup": 529,
+          "first byte": 1374,
+          "extraction style": 1865,
+          "extract": 1021,
+          "page close": 702,
+          "io start": 1113,
+          "io join": 277,
+          "total": 17526,
+          "cli setup": 11236
+        }
+      },
+      {
+        "wall_ms": 33.77743900000496,
+        "stages_us": {
+          "page setup": 620,
+          "first byte": 1332,
+          "extraction style": 1939,
+          "extract": 1045,
+          "page close": 688,
+          "io start": 1045,
+          "io join": 274,
+          "total": 16781,
+          "cli setup": 12811
+        }
+      },
+      {
+        "wall_ms": 34.88997600015864,
+        "stages_us": {
+          "page setup": 437,
+          "first byte": 1342,
+          "extraction style": 8215,
+          "extract": 1436,
+          "page close": 813,
+          "io start": 906,
+          "io join": 227,
+          "total": 16367,
+          "cli setup": 13282
+        }
+      },
+      {
+        "wall_ms": 30.584588999772677,
+        "stages_us": {
+          "page setup": 460,
+          "first byte": 1313,
+          "extraction style": 7383,
+          "extract": 930,
+          "page close": 659,
+          "io start": 878,
+          "io join": 200,
+          "total": 14992,
+          "cli setup": 11552
+        }
+      },
+      {
+        "wall_ms": 29.756926999652933,
+        "stages_us": {
+          "page setup": 511,
+          "first byte": 1228,
+          "extraction style": 1571,
+          "extract": 6561,
+          "page close": 846,
+          "io start": 881,
+          "io join": 224,
+          "total": 14765,
+          "cli setup": 11274
+        }
+      },
+      {
+        "wall_ms": 28.869886000393308,
+        "stages_us": {
+          "page setup": 507,
+          "first byte": 1225,
+          "extraction style": 2000,
+          "extract": 5810,
+          "page close": 567,
+          "io start": 754,
+          "io join": 79,
+          "total": 14104,
+          "cli setup": 10947
+        }
+      },
+      {
+        "wall_ms": 33.8379780005198,
+        "stages_us": {
+          "page setup": 476,
+          "first byte": 9142,
+          "extraction style": 1494,
+          "extract": 912,
+          "page close": 741,
+          "io start": 841,
+          "io join": 104,
+          "total": 18154,
+          "cli setup": 4961
+        }
+      }
+    ]
+  }
+}
