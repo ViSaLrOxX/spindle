@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>storage</title></head><body><p id="r"></p><script>const before=localStorage.getItem('hits');localStorage.setItem('hits',String(Number(before||0)+1));document.querySelector('#r').textContent=before+'->'+localStorage.getItem('hits');document.body.setAttribute('data-done','1');</script></body></html>

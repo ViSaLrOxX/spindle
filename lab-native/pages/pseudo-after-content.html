@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>pseudo-after-content</title><style>#d::after{content:"post";font-weight:bold}</style></head><body><div id="d">body</div><p id="r"></p><script>const s=getComputedStyle(document.querySelector("#d"),"::after");document.querySelector("#r").textContent=[s.content,s.fontWeight].join("|");</script></body></html>

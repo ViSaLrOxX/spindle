@@ -1,0 +1,3 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>pre-code-whitespace</title></head><body><pre id="a">line1
+  line2
+	line3</pre><p id="r"></p><script>const a=document.querySelector("#a");document.querySelector("#r").textContent=[a.textContent.split("\n").length,getComputedStyle(a).whiteSpace,a.textContent.includes("\t")?"tab":"notab"].join("|");</script></body></html>

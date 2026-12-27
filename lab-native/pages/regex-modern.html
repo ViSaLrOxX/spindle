@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>regex-modern</title></head><body><p id="r"></p><script>const m=/(?<year>\d{4})-(?<month>\d{2})/.exec("2024-02");const behind=/(?<=EUR )\d+/.exec("EUR 42");const named=m?m.groups.year+"/"+m.groups.month:"none";document.querySelector("#r").textContent=[named,behind?behind[0]:"none"].join("|");</script></body></html>

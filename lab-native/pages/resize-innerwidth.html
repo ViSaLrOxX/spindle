@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>resize-innerwidth</title></head><body><p id="r"></p><script>let fired=0;window.addEventListener("resize",()=>fired++);window.dispatchEvent(new Event("resize"));document.querySelector("#r").textContent=[window.innerWidth,window.innerHeight,fired].join("|");</script></body></html>

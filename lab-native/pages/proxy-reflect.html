@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>proxy-reflect</title></head><body><p id="r"></p><script>const target={a:1};const p=new Proxy(target,{get(t,k){return k==="b"?2:Reflect.get(t,k);},has(t,k){return k==="b"||k in t;}});document.querySelector("#r").textContent=[p.a,p.b,"b" in p,Reflect.ownKeys(p).join(",")].join("|");</script></body></html>
