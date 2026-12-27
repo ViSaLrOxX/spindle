@@ -1,0 +1,13 @@
+{
+  "pages": 278,
+  "matching": 272,
+  "mismatched": [
+    "entity-text",
+    "html-entities-text",
+    "table-body",
+    "table-cellpadding",
+    "table-collapse-layout",
+    "table-spans"
+  ],
+  "mismatched_total": 6
+}

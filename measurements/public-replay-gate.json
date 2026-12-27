@@ -1,0 +1,241 @@
+{
+  "capture_utc": "2026-12-27T02:15:13Z",
+  "policy": "Eight predeclared documentation URLs, one public capture per URL, timed locally without network. All eight must load and both outputs must match the independent HTMLParser title and first h1 in the untimed gate before any speed figure is published. Zero exclusions from timed runs.",
+  "host": "Linux-6.1.190+-x86_64-with-glibc2.35",
+  "captures": [
+    {
+      "url": "https://example.com/",
+      "capture_error": "no title or h1 from independent parser"
+    },
+    {
+      "url": "https://www.gov.uk/browse",
+      "final_url": "https://www.gov.uk/browse",
+      "http_content_type": "text/html; charset=utf-8",
+      "bytes": 63211,
+      "sha256": "682c58bc26c3b494816d1013020a57c99ff25987f0c1e319177c96665a4c0a1d",
+      "expected": {
+        "title": "Services and information - GOV.UK",
+        "heading": "Services and information"
+      }
+    },
+    {
+      "url": "https://docs.python.org/3/library/argparse.html",
+      "final_url": "https://docs.python.org/3/library/argparse.html",
+      "http_content_type": "text/html",
+      "bytes": 341222,
+      "sha256": "572649556980f52a5443a6e2c8a074f19f738a79c925a74cb02b9a19902cbd09",
+      "expected": {
+        "title": "argparse \u2014 Parser for command-line options, arguments and subcommands \u2014 Python 3.15.3 documentation",
+        "heading": "argparse \u2014 Parser for command-line options, arguments and subcommands\u00b6"
+      }
+    },
+    {
+      "url": "https://docs.djangoproject.com/en/5.2/topics/http/urls/",
+      "final_url": "https://docs.djangoproject.com/en/5.2/topics/http/urls/",
+      "http_content_type": "text/html; charset=utf-8",
+      "bytes": 119511,
+      "sha256": "9520f605ece9cf3cf43960846bc304445dc86afd4aa57aecda6b85f1050dbd61",
+      "expected": {
+        "title": "URL dispatcher | Django documentation | Django",
+        "heading": "URL dispatcher\u00b6"
+      }
+    },
+    {
+      "url": "https://www.w3.org/TR/webdriver2/",
+      "final_url": "https://www.w3.org/TR/webdriver2/",
+      "http_content_type": "text/html; charset=utf-8",
+      "bytes": 1920759,
+      "sha256": "729cc96f421d7d65fee992b67010e898d1eca2e5b071a46ff601daf8f8de5726",
+      "expected": {
+        "title": "WebDriver",
+        "heading": "WebDriver"
+      }
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+      "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+      "http_content_type": "text/html",
+      "bytes": 226617,
+      "sha256": "7a3c8a0ed46ae10e74fb14c71f97c07021259a0764371a2b32dbbdbc3c85480b",
+      "expected": {
+        "title": "<a> HTML anchor element - HTML | MDN",
+        "heading": "<a> HTML anchor element"
+      }
+    },
+    {
+      "url": "https://www.gnu.org/software/make/manual/html_node/Introduction.html",
+      "capture_error": "no title or h1 from independent parser"
+    },
+    {
+      "url": "https://go.dev/doc/effective_go",
+      "final_url": "https://go.dev/doc/effective_go",
+      "http_content_type": "text/html; charset=utf-8",
+      "bytes": 142916,
+      "sha256": "9a72a7a4580f8852019a632d5bd07cf30a33adbd580752f4f800a685d9fa8ef3",
+      "expected": {
+        "title": "Effective Go - The Go Programming Language",
+        "heading": "Effective Go"
+      }
+    }
+  ],
+  "gates": [
+    {
+      "url": "https://www.gov.uk/browse",
+      "expected": {
+        "title": "Services and information - GOV.UK",
+        "heading": "Services and information"
+      },
+      "observed": {
+        "blood": {
+          "status": 200,
+          "value": {
+            "title": "",
+            "heading": "Services and information"
+          },
+          "agrees_with_independent_parser": false
+        },
+        "spindle": {
+          "status": 200,
+          "value": {
+            "heading": "Services and information",
+            "title": "Services and information - GOV.UK"
+          },
+          "agrees_with_independent_parser": true
+        }
+      }
+    },
+    {
+      "url": "https://docs.python.org/3/library/argparse.html",
+      "expected": {
+        "title": "argparse \u2014 Parser for command-line options, arguments and subcommands \u2014 Python 3.15.3 documentation",
+        "heading": "argparse \u2014 Parser for command-line options, arguments and subcommands\u00b6"
+      },
+      "observed": {
+        "blood": {
+          "status": 200,
+          "value": {
+            "title": "",
+            "heading": "argparse \u2014 Parser for command-line options, arguments and subcommands\u00b6"
+          },
+          "agrees_with_independent_parser": false
+        },
+        "spindle": {
+          "status": 200,
+          "value": {
+            "heading": "argparse \u2014 Parser for command-line options, arguments and subcommands\u00b6",
+            "title": "argparse \u2014 Parser for command-line options, arguments and subcommands \u2014 Python 3.15.3 documentation"
+          },
+          "agrees_with_independent_parser": true
+        }
+      }
+    },
+    {
+      "url": "https://docs.djangoproject.com/en/5.2/topics/http/urls/",
+      "expected": {
+        "title": "URL dispatcher | Django documentation | Django",
+        "heading": "URL dispatcher\u00b6"
+      },
+      "observed": {
+        "blood": {
+          "status": 200,
+          "value": {
+            "title": "",
+            "heading": "URL dispatcher\u00b6"
+          },
+          "agrees_with_independent_parser": false
+        },
+        "spindle": {
+          "status": 200,
+          "value": {
+            "heading": "URL dispatcher\u00b6",
+            "title": "URL dispatcher | Django documentation | Django"
+          },
+          "agrees_with_independent_parser": true
+        }
+      }
+    },
+    {
+      "url": "https://www.w3.org/TR/webdriver2/",
+      "expected": {
+        "title": "WebDriver",
+        "heading": "WebDriver"
+      },
+      "observed": {
+        "blood": {
+          "status": 200,
+          "value": {
+            "title": "",
+            "heading": "WebDriver"
+          },
+          "agrees_with_independent_parser": false
+        },
+        "spindle": {
+          "status": 200,
+          "value": {
+            "heading": "WebDriver",
+            "title": "WebDriver"
+          },
+          "agrees_with_independent_parser": true
+        }
+      }
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a",
+      "expected": {
+        "title": "<a> HTML anchor element - HTML | MDN",
+        "heading": "<a> HTML anchor element"
+      },
+      "observed": {
+        "blood": {
+          "status": 200,
+          "value": {
+            "title": "",
+            "heading": "<a> HTML anchor element"
+          },
+          "agrees_with_independent_parser": false
+        },
+        "spindle": {
+          "status": 200,
+          "value": {
+            "heading": "<a> HTML anchor element",
+            "title": "<a> HTML anchor element - HTML | MDN"
+          },
+          "agrees_with_independent_parser": true
+        }
+      }
+    },
+    {
+      "url": "https://go.dev/doc/effective_go",
+      "expected": {
+        "title": "Effective Go - The Go Programming Language",
+        "heading": "Effective Go"
+      },
+      "observed": {
+        "blood": {
+          "status": 200,
+          "value": {
+            "title": "",
+            "heading": "Effective Go"
+          },
+          "agrees_with_independent_parser": false
+        },
+        "spindle": {
+          "status": 200,
+          "value": {
+            "heading": "Effective Go",
+            "title": "Effective Go - The Go Programming Language"
+          },
+          "agrees_with_independent_parser": true
+        }
+      }
+    }
+  ],
+  "trials": {
+    "blood": [],
+    "spindle": []
+  },
+  "summary": {
+    "blood": null,
+    "spindle": null
+  }
+}

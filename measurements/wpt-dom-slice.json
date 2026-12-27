@@ -1,0 +1,534 @@
+{
+  "wpt_revision": "38815ba225aac5315b7a87d3f9e300f48053e2e7",
+  "selection": "All standalone classic dom/nodes/Element-*.html files with only testharness and testharnessreport declared. The stock reporter is augmented after the upstream declarations without changing test assertions. Served HTTP loopback; this is not the full WPT runner.",
+  "excluded": [
+    {
+      "path": "/dom/nodes/Element-getElementsByTagName-change-document-HTMLNess.html",
+      "resources": [
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "Element-getElementsByTagName-change-document-HTMLNess-iframe.xml"
+      ]
+    },
+    {
+      "path": "/dom/nodes/Element-getElementsByTagName.html",
+      "resources": [
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "Document-Element-getElementsByTagName.js",
+        "https://dom.spec.whatwg.org/#dom-element-getelementsbytagname"
+      ]
+    },
+    {
+      "path": "/dom/nodes/Element-getElementsByTagNameNS.html",
+      "resources": [
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "Document-Element-getElementsByTagNameNS.js",
+        "https://dom.spec.whatwg.org/#dom-element-getelementsbytagnamens"
+      ]
+    },
+    {
+      "path": "/dom/nodes/Element-hasAttribute.html",
+      "resources": [
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "https://dom.spec.whatwg.org/#dom-element-hasattribute"
+      ]
+    },
+    {
+      "path": "/dom/nodes/Element-matches.html",
+      "resources": [
+        "/dom/nodes/ParentNode-querySelector-All.js",
+        "/dom/nodes/selectors.js",
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "Element-matches-init.js",
+        "Element-matches.js"
+      ]
+    },
+    {
+      "path": "/dom/nodes/Element-querySelectorAll-context-element.html",
+      "resources": [
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "https://dom.spec.whatwg.org/#dom-parentnode-queryselectorall"
+      ]
+    },
+    {
+      "path": "/dom/nodes/Element-remove.html",
+      "resources": [
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "ChildNode-remove.js",
+        "https://dom.spec.whatwg.org/#dom-childnode-remove"
+      ]
+    },
+    {
+      "path": "/dom/nodes/Element-removeAttribute.html",
+      "resources": [
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "https://dom.spec.whatwg.org/#dom-element-removeattribute"
+      ]
+    },
+    {
+      "path": "/dom/nodes/Element-removeAttributeNS.html",
+      "resources": [
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "attributes.js"
+      ]
+    },
+    {
+      "path": "/dom/nodes/Element-setAttribute.html",
+      "resources": [
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "https://dom.spec.whatwg.org/#dom-element-setattribute"
+      ]
+    },
+    {
+      "path": "/dom/nodes/Element-webkitMatchesSelector.html",
+      "resources": [
+        "/dom/nodes/ParentNode-querySelector-All.js",
+        "/dom/nodes/selectors.js",
+        "/resources/testharness.js",
+        "/resources/testharnessreport.js",
+        "Element-matches-init.js",
+        "Element-matches.js"
+      ]
+    }
+  ],
+  "files": 27,
+  "passed_files": {
+    "spindle": 24,
+    "blood": 24
+  },
+  "cases": [
+    {
+      "path": "/dom/nodes/Element-childElement-null.html",
+      "sha256": "0865c772b1301893ddfad6319c14b5e7bb79f520edab4e1adc9a93aa2f160daf",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-childElementCount-dynamic-add.html",
+      "sha256": "da3b6a349ae20acb6d1119ff61663850ff139cd13350c49c24ee08387189b8c2",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-childElementCount-dynamic-remove.html",
+      "sha256": "4676c9a137de0e97c0632481ef6a829209da166f32c3643853b49b33bcf79dd5",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-childElementCount-nochild.html",
+      "sha256": "081d3230cc5535ff08e911e62827c93f6d24ddfa34911d3bc708bfc88fb2a90c",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-childElementCount.html",
+      "sha256": "3ff4e0d3bb644da5839218cd3878eceefbd75aa6cdd2e713a27b1adef91dc564",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-children.html",
+      "sha256": "8befc891e2a7bae11865d5c44535f11c0fcd29e692d362db11c3d926062caa34",
+      "blood": {
+        "status": 0,
+        "total": 2,
+        "passed": 2,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 2,
+        "passed": 2,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-classlist.html",
+      "sha256": "66b3e27f92b05079e662a4cbb5b1d0b2949824f8efa7c807cf72e30a57d569c4",
+      "blood": {
+        "status": 0,
+        "total": 1420,
+        "passed": 1420,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1420,
+        "passed": 1420,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-closest-null-selectors.html",
+      "sha256": "94ce4923fd9378ecdac776d7aa146cc1918815c6ef42cbee97e8b79d01fdcf82",
+      "blood": {
+        "status": 0,
+        "total": 2,
+        "passed": 2,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 2,
+        "passed": 2,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-closest.html",
+      "sha256": "d6b61bbe677484c2beeed58b11b7327f9404498c83b1871cb0ae6e417f7ed91f",
+      "blood": {
+        "status": 0,
+        "total": 29,
+        "passed": 27,
+        "passed_file": false
+      },
+      "spindle": {
+        "status": 0,
+        "total": 29,
+        "passed": 29,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-firstElementChild-namespace.html",
+      "sha256": "e97db2cb0df5196db7cfbdf8859f5542e3049a983a177cb027a732e095e37f79",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-firstElementChild.html",
+      "sha256": "acc0518155aa57a89f21f5ef71ac44d40bd185f16483245f5d07406d019355d1",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-getElementsByClassName.html",
+      "sha256": "ead371428d6e577461717fcb02416631684cd995c56558be14b342726dfa5a83",
+      "blood": {
+        "status": 0,
+        "total": 3,
+        "passed": 3,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 3,
+        "passed": 3,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-hasAttributes.html",
+      "sha256": "a2c36f3eb5f0f30bfa57ed95952346dae497de8f38f45861a21946bd9f6a4b07",
+      "blood": {
+        "status": 0,
+        "total": 2,
+        "passed": 2,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 2,
+        "passed": 2,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-insertAdjacentElement.html",
+      "sha256": "5d600b84b82d8179b276c67c7fafa1a5332a19b52810b6e2f88cf36818425fed",
+      "blood": {
+        "passed_file": false,
+        "error": "completion report unavailable"
+      },
+      "spindle": {
+        "passed_file": false,
+        "error": "context deadline exceeded"
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-insertAdjacentText.html",
+      "sha256": "4b5837b18071314ed8119565954497ae3cf3317e0ebb6ec622888a9b0d38a836",
+      "blood": {
+        "passed_file": false,
+        "error": "completion report unavailable"
+      },
+      "spindle": {
+        "passed_file": false,
+        "error": "context deadline exceeded"
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-lastElementChild.html",
+      "sha256": "dc089bea64bd31319ab147b5edf0390cd2153988432ba0461dde249457e359bb",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-matches-active-pseudo-class.html",
+      "sha256": "918358303ef470a934793a3275771900d6884cc8ca88bd5cf8a946fa98e16bd9",
+      "blood": {
+        "status": 0,
+        "total": 4,
+        "passed": 4,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 4,
+        "passed": 4,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-matches-complex-nth-last-of-type.html",
+      "sha256": "2b4bdfdb2492de36de5987f1397e8997830418b295c65ef096a9b06f65480a75",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-matches-disabled-pseudo-class.html",
+      "sha256": "b731eaf2619c2dc56595041cf97006e48c27df2c67130f0a0b3be0df28c1099c",
+      "blood": {
+        "status": 0,
+        "total": 11,
+        "passed": 11,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 11,
+        "passed": 11,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-matches-namespaced-elements.html",
+      "sha256": "f239c57412bbc6f1bf673ccf4c08cfae4c99805e49d8a3331b883ad9abc2c83b",
+      "blood": {
+        "status": 0,
+        "total": 6,
+        "passed": 6,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 6,
+        "passed": 6,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-nextElementSibling.html",
+      "sha256": "ae24a546df385d7c7d562ff45484caf1267cfe85c29cae59cb567addea897bfe",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-previousElementSibling.html",
+      "sha256": "9c5fb7766ab2c798461f1216c36a8a8b887893a1c98c43cefc7ccad30a087221",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-setAttribute-crbug-1138487.html",
+      "sha256": "d1dc9462808c8328a2663b3fab13b2a4d6ec4c27d3a4a2212592f0693d92a3f8",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-setAttributeNodeNS.html",
+      "sha256": "504910d5b18eaa58d3401c1e8cbd3f7da1f76091defc93a8f69e100e2c4663c1",
+      "blood": {
+        "status": 0,
+        "total": 3,
+        "passed": 3,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 3,
+        "passed": 0,
+        "passed_file": false
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-siblingElement-null.html",
+      "sha256": "87e8463f59a3739dad2ec7cb8d900691b35f4c277e567e11682a368dbba23553",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-tagName-adopt.html",
+      "sha256": "c9f1b367910d034c7ca94edc5ba9f135a3acb4e0ad38183772dc79ca8b9dc38e",
+      "blood": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 1,
+        "passed": 1,
+        "passed_file": true
+      }
+    },
+    {
+      "path": "/dom/nodes/Element-tagName.html",
+      "sha256": "4d4158fd5a709e6e22a179856017b4f3c5bd62118f3a3bb6027d3b01b1ec0a09",
+      "blood": {
+        "status": 0,
+        "total": 6,
+        "passed": 6,
+        "passed_file": true
+      },
+      "spindle": {
+        "status": 0,
+        "total": 6,
+        "passed": 6,
+        "passed_file": true
+      }
+    }
+  ]
+}

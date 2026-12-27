@@ -1,0 +1,861 @@
+{
+  "pages_total": 47,
+  "pages_with_chromium_reference": 47,
+  "runs": {
+    "native": 3,
+    "blood": 3,
+    "chromium": 2
+  },
+  "comparison": "Field values with all whitespace removed, against Chromium on the same page. Pages set data-done on body when finished. Fresh processes. Fallback cost is the native attempt plus a separate Chromium run; no router exists yet.",
+  "isolation_smoke": {
+    "env_cleared": true,
+    "host_example_file_absent": true,
+    "host_loopback_denied": true
+  },
+  "sha256": {
+    "native": "47cc8bce16697d0b542778e843b08773ca2c5a6ce54ddbdc2eb2690d8c5e04ca",
+    "blood": "51fd76e9780576c2065f21306b19a544ff9d521418a2f18fcab9aa9ae7aca248",
+    "spindle": "7ee3361703edfe618fe8ca5f900aa735ff78742d3f259dfc2786121921a38152"
+  },
+  "platform": "Linux-6.1.190+-x86_64-with-glibc2.35",
+  "totals": {
+    "native": {
+      "declined": 6,
+      "match": 41,
+      "median_ms_where_matched": 21.35
+    },
+    "blood": {
+      "match": 47,
+      "median_ms_where_matched": 5.32
+    },
+    "chromium": {
+      "match": 47,
+      "median_ms_where_matched": 887.92
+    },
+    "same_pages_native_and_blood": {
+      "pages": 41,
+      "native_median_ms": 21.35,
+      "blood_median_ms": 5.35
+    },
+    "native_then_chromium_fallback": {
+      "median_ms": 21.57,
+      "mean_ms": 135.5,
+      "chromium_only_mean_ms": 923.74
+    }
+  },
+  "pages": {
+    "attribute-selectors": {
+      "chromium_fields": {
+        "r": "7|1|7"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.94
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.02
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 873.22
+      }
+    },
+    "class-dataset": {
+      "chromium_fields": {
+        "b": "7:true:BODY"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.45
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.07
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 877.31
+      }
+    },
+    "clock": {
+      "chromium_fields": {
+        "n": "96"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.72
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 468.91
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 2172.18
+      }
+    },
+    "computed-style": {
+      "chromium_fields": {
+        "r": "none"
+      },
+      "native": {
+        "outcome": "declined",
+        "p50_ms": 20.46
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.7
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 845.69
+      }
+    },
+    "conditional-render": {
+      "chromium_fields": {
+        "r": "2a"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.0
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.01
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 853.87
+      }
+    },
+    "custom-element": {
+      "chromium_fields": {
+        "em": "Ada"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.3
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.13
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 875.13
+      }
+    },
+    "delegated-events": {
+      "chromium_fields": {
+        "r": "picked2"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.35
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.2
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 874.59
+      }
+    },
+    "document-write": {
+      "chromium_fields": {
+        "w": "written"
+      },
+      "native": {
+        "outcome": "declined",
+        "p50_ms": 20.86
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.64
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 855.24
+      }
+    },
+    "dom-events": {
+      "chromium_fields": {
+        "out": "pickedblue"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.73
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.8
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 883.8
+      }
+    },
+    "entity-text": {
+      "chromium_fields": {
+        "b": "<tag>&\"quoted\"_end"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.25
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.01
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 847.74
+      }
+    },
+    "es-modules": {
+      "chromium_fields": {
+        "m": "Total9"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.15
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 7.78
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 941.62
+      }
+    },
+    "fetch-json": {
+      "chromium_fields": {
+        "name": "Depot17",
+        "stock": "7"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.78
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.91
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 958.48
+      }
+    },
+    "fetch-missing": {
+      "chromium_fields": {
+        "s": "ok=false404",
+        "t": "Depot17"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.3
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 6.89
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 950.14
+      }
+    },
+    "form-values": {
+      "chromium_fields": {
+        "r": "lamp|b|true|3"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.4
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.59
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 881.53
+      }
+    },
+    "image-alt": {
+      "chromium_fields": {
+        "r": "2|Lamponadesk|none"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.93
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.73
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 910.49
+      }
+    },
+    "inline-handler": {
+      "chromium_fields": {
+        "o": "clickedb"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.09
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.38
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 865.37
+      }
+    },
+    "inner-html": {
+      "chromium_fields": {
+        "second": "9",
+        "table": "Lamp4Cable9"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.01
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.06
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 881.59
+      }
+    },
+    "inner-text": {
+      "chromium_fields": {
+        "r": "Price9"
+      },
+      "native": {
+        "outcome": "declined",
+        "p50_ms": 20.59
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.14
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 907.42
+      }
+    },
+    "intl": {
+      "chromium_fields": {
+        "p": "\u00a31,234.50"
+      },
+      "native": {
+        "outcome": "declined",
+        "p50_ms": 21.17
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 4.98
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 900.67
+      }
+    },
+    "jquery": {
+      "chromium_fields": {
+        "first": "one",
+        "n": "2",
+        "new": "two"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 35.96
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 10.09
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 912.09
+      }
+    },
+    "json-error": {
+      "chromium_fields": {
+        "r": "caughtSyntaxError"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 22.14
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.35
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 915.99
+      }
+    },
+    "json-ld": {
+      "chromium_fields": {
+        "r": "Depot1724.00"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.69
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.32
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 876.57
+      }
+    },
+    "layout-width": {
+      "chromium_fields": {
+        "r": "wide200"
+      },
+      "native": {
+        "outcome": "declined",
+        "p50_ms": 20.7
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 4.94
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 881.67
+      }
+    },
+    "list-render": {
+      "chromium_fields": {
+        "count": "50",
+        "last": "Part50"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 22.48
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.04
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 887.92
+      }
+    },
+    "live-collection": {
+      "chromium_fields": {
+        "r": "1>2"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.7
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.12
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 861.38
+      }
+    },
+    "load-event": {
+      "chromium_fields": {
+        "s": "complete"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 19.92
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.24
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 911.36
+      }
+    },
+    "many-nodes": {
+      "chromium_fields": {
+        "r": "200|100|n199"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 28.02
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.74
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 891.53
+      }
+    },
+    "media-query": {
+      "chromium_fields": {
+        "r": "wide-normal"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.91
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.1
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 863.7
+      }
+    },
+    "microtasks": {
+      "chromium_fields": {
+        "t": "sync,promise,micro,timer"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.51
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.02
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 883.45
+      }
+    },
+    "mutation-observer": {
+      "chromium_fields": {
+        "seen": "saw2"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 25.8
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 6.36
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 880.46
+      }
+    },
+    "nested-selectors": {
+      "chromium_fields": {
+        "r": "1/2:B"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 25.38
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.82
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 880.22
+      }
+    },
+    "preact-module": {
+      "chromium_fields": {
+        "t": "Preactready"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 22.37
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 6.57
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 919.09
+      }
+    },
+    "react": {
+      "chromium_fields": {
+        "h": "Count3",
+        "last": "Item3"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 46.12
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 13.96
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 947.96
+      }
+    },
+    "script-error": {
+      "chromium_fields": {
+        "a": "partial",
+        "b": "stale"
+      },
+      "native": {
+        "outcome": "declined",
+        "p50_ms": 21.57
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.22
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 893.98
+      }
+    },
+    "script-types": {
+      "chromium_fields": {
+        "a": "app-js",
+        "b": "kept"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.84
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.13
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 876.84
+      }
+    },
+    "storage": {
+      "chromium_fields": {
+        "r": "null->1"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.02
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.16
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 872.68
+      }
+    },
+    "table-body": {
+      "chromium_fields": {
+        "r": "2"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.57
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.92
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 898.92
+      }
+    },
+    "table-headers": {
+      "chromium_fields": {
+        "r": "2|Cable|2"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 22.35
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.09
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 917.4
+      }
+    },
+    "template-clone": {
+      "chromium_fields": {
+        "o": "xy",
+        "y": "y"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.69
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.17
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 925.88
+      }
+    },
+    "text-update": {
+      "chromium_fields": {
+        "price": "24.00",
+        "status": "Instock"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 21.19
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.18
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 880.47
+      }
+    },
+    "text-whitespace": {
+      "chromium_fields": {
+        "a": "Price\u00a39.50",
+        "b": "one+two+three"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 24.88
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.75
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 895.44
+      }
+    },
+    "timers": {
+      "chromium_fields": {
+        "t": "ab3"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.88
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.26
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 1042.86
+      }
+    },
+    "url-params": {
+      "chromium_fields": {
+        "q": "421"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.8
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.45
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 908.66
+      }
+    },
+    "url-resolution": {
+      "chromium_fields": {
+        "r": "/pages/a/b|?x=1|example.com|v"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.71
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.42
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 932.34
+      }
+    },
+    "vue": {
+      "chromium_fields": {
+        "parts": "Partsabc",
+        "title": "Parts"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 49.42
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 14.08
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 936.96
+      }
+    },
+    "window-ready": {
+      "chromium_fields": {
+        "a": "ready:interactive",
+        "b": "load"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 20.65
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.21
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 852.72
+      }
+    },
+    "xhr": {
+      "chromium_fields": {
+        "x": "fromxhr"
+      },
+      "native": {
+        "outcome": "match",
+        "p50_ms": 22.28
+      },
+      "blood": {
+        "outcome": "match",
+        "p50_ms": 5.97
+      },
+      "chromium": {
+        "outcome": "match",
+        "p50_ms": 911.17
+      }
+    }
+  }
+}

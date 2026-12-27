@@ -1,0 +1,34 @@
+goos: linux
+goarch: amd64
+pkg: spindle.local/browser
+cpu: Intel(R) Xeon(R) Processor
+BenchmarkRenderedOutput/links_16/fields_only_false-2         	    8974	     40036 ns/op	  31.30 MB/s	   37616 B/op	     315 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_false-2         	    9007	     39607 ns/op	  31.64 MB/s	   37616 B/op	     315 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_false-2         	    8323	     39589 ns/op	  31.65 MB/s	   37616 B/op	     315 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_false-2         	    9054	     42859 ns/op	  29.24 MB/s	   37616 B/op	     315 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_false-2         	    8341	     40331 ns/op	  31.07 MB/s	   37616 B/op	     315 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_false-2         	    7818	     40258 ns/op	  31.12 MB/s	   37616 B/op	     315 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_false-2         	    8499	     40387 ns/op	  31.02 MB/s	   37616 B/op	     315 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_true-2          	   17452	     20551 ns/op	  60.97 MB/s	   24184 B/op	     151 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_true-2          	   16959	     20917 ns/op	  59.90 MB/s	   24184 B/op	     151 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_true-2          	   17491	     20691 ns/op	  60.56 MB/s	   24184 B/op	     151 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_true-2          	   17725	     20234 ns/op	  61.93 MB/s	   24184 B/op	     151 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_true-2          	   17833	     20465 ns/op	  61.23 MB/s	   24184 B/op	     151 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_true-2          	   17596	     20409 ns/op	  61.39 MB/s	   24184 B/op	     151 allocs/op
+BenchmarkRenderedOutput/links_16/fields_only_true-2          	   17493	     20471 ns/op	  61.21 MB/s	   24184 B/op	     151 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_false-2      	      14	  24704448 ns/op	  64.68 MB/s	13409844 B/op	  124296 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_false-2      	      13	  24941283 ns/op	  64.06 MB/s	13409842 B/op	  124296 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_false-2      	      12	  25277117 ns/op	  63.21 MB/s	13409861 B/op	  124296 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_false-2      	      13	  24824789 ns/op	  64.37 MB/s	13409842 B/op	  124296 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_false-2      	      13	  25146349 ns/op	  63.54 MB/s	13409842 B/op	  124296 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_false-2      	      13	  26178019 ns/op	  61.04 MB/s	13409843 B/op	  124296 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_false-2      	      13	  25972771 ns/op	  61.52 MB/s	13409842 B/op	  124296 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_true-2       	      16	  20566229 ns/op	  77.69 MB/s	10497248 B/op	  120085 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_true-2       	      16	  20427276 ns/op	  78.22 MB/s	10497248 B/op	  120085 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_true-2       	      18	  20360374 ns/op	  78.48 MB/s	10497248 B/op	  120085 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_true-2       	      18	  20489165 ns/op	  77.99 MB/s	10497248 B/op	  120085 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_true-2       	      16	  20402030 ns/op	  78.32 MB/s	10497248 B/op	  120085 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_true-2       	      16	  21063706 ns/op	  75.86 MB/s	10497255 B/op	  120085 allocs/op
+BenchmarkRenderedOutput/links_20000/fields_only_true-2       	      15	  21872517 ns/op	  73.05 MB/s	10497248 B/op	  120085 allocs/op
+PASS
+ok  	spindle.local/browser	9.677s

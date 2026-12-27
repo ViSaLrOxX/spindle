@@ -1,0 +1,227 @@
+{
+ "pages": 12,
+ "answered_by_lane": 9,
+ "answered_by_chromium": 3,
+ "agree_where_both": 12,
+ "urls": [
+  "https://example.com/",
+  "https://go.dev/doc/",
+  "https://www.python.org/",
+  "https://news.ycombinator.com/",
+  "https://developer.mozilla.org/en-US/docs/Web/API/Document",
+  "https://www.sqlite.org/index.html",
+  "https://httpbin.org/html",
+  "https://www.debian.org/",
+  "https://www.rust-lang.org/",
+  "https://danluu.com/",
+  "https://lwn.net/",
+  "https://www.kernel.org/"
+ ],
+ "note": "One run per engine per page, public URLs, spec {h1,p}, 20 s timeout, from local disk.",
+ "detail": [
+  {
+   "url": "https://example.com/",
+   "ref_ms": 942,
+   "lane_ms": 103,
+   "ref": {
+    "h1": null,
+    "p": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes."
+   },
+   "lane": {
+    "h1": null,
+    "p": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes."
+   },
+   "lane_engine": "native",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://go.dev/doc/",
+   "ref_ms": 1284,
+   "lane_ms": 2455,
+   "ref": {
+    "h1": "Documentation",
+    "p": "Common problems companies solve with Go"
+   },
+   "lane": {
+    "h1": "Documentation",
+    "p": "Common problems companies solve with Go"
+   },
+   "lane_engine": "Chromium 159.0.8154.58",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://www.python.org/",
+   "ref_ms": 1174,
+   "lane_ms": 1730,
+   "ref": {
+    "h1": "Functions Defined",
+    "p": "Notice: This page displays a fallback because interactive scripts did not run. Possible causes include disabled JavaScript or failure to load scripts or stylesheets."
+   },
+   "lane": {
+    "h1": "Functions Defined",
+    "p": "Notice: This page displays a fallback because interactive scripts did not run. Possible causes include disabled JavaScript or failure to load scripts or stylesheets."
+   },
+   "lane_engine": "Chromium 159.0.8154.58",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://news.ycombinator.com/",
+   "ref_ms": 1073,
+   "lane_ms": 311,
+   "ref": {
+    "h1": null,
+    "p": null
+   },
+   "lane": {
+    "h1": null,
+    "p": null
+   },
+   "lane_engine": "native",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document",
+   "ref_ms": 1503,
+   "lane_ms": 538,
+   "ref": {
+    "h1": "Document",
+    "p": "HTML: Markup language"
+   },
+   "lane": {
+    "h1": "Document",
+    "p": "HTML: Markup language"
+   },
+   "lane_engine": "native",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://www.sqlite.org/index.html",
+   "ref_ms": 1467,
+   "lane_ms": 688,
+   "ref": {
+    "h1": null,
+    "p": "SQLite is a C-language library that implements a small, fast, self-contained, high-reliability, full-featured, SQL database engine. SQLite is the most used database engine in the world. SQLite is built into all mobile phones and most computers and comes bundled inside countless other applications that people use every day. More Information..."
+   },
+   "lane": {
+    "h1": null,
+    "p": "SQLite is a C-language library that implements a small, fast, self-contained, high-reliability, full-featured, SQL database engine. SQLite is the most used database engine in the world. SQLite is built into all mobile phones and most computers and comes bundled inside countless other applications that people use every day. More Information..."
+   },
+   "lane_engine": "native",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://httpbin.org/html",
+   "ref_ms": 908,
+   "lane_ms": 253,
+   "ref": {
+    "h1": "Herman Melville - Moby-Dick",
+    "p": "Availing himself of the mild, summer-cool weather that now reigned in these latitudes, and in preparation for the peculiarly active pursuits shortly to be anticipated, Perth, the begrimed, blistered old blacksmith, had not removed his portable forge to the hold again, after concluding his contributory work for Ahab's leg, but still retained it on deck, fast lashed to ringbolts by the foremast; being now almost incessantly invoked by the headsmen, and harpooneers, and bowsmen to do some little job for them; altering, or repairing, or new shaping their various weapons and boat furniture. Often he would be surrounded by an eager circle, all waiting to be served; holding boat-spades, pike-heads, harpoons, and lances, and jealously watching his every sooty movement, as he toiled. Nevertheless, this old man's was a patient hammer wielded by a patient arm. No murmur, no impatience, no petulance did come from him. Silent, slow, and solemn; bowing over still further his chronically broken back, he toiled away, as if toil were life itself, and the heavy beating of his hammer the heavy beating of his heart. And so it was.\u2014Most miserable! A peculiar walk in this old man, a certain slight but painful appearing yawing in his gait, had at an early period of the voyage excited the curiosity of the mariners. And to the importunity of their persisted questionings he had finally given in; and so it came to pass that every one now knew the shameful story of his wretched fate. Belated, and not innocently, one bitter winter's midnight, on the road running between two country towns, the blacksmith half-stupidly felt the deadly numbness stealing over him, and sought refuge in a leaning, dilapidated barn. The issue was, the loss of the extremities of both feet. Out of this revelation, part by part, at last came out the four acts of the gladness, and the one long, and as yet uncatastrophied fifth act of the grief of his life's drama. He was an old man, who, at the age of nearly sixty, had postponedly encountered that thing in sorrow's technicals called ruin. He had been an artisan of famed excellence, and with plenty to do; owned a house and garden; embraced a youthful, daughter-like, loving wife, and three blithe, ruddy children; every Sunday went to a cheerful-looking church, planted in a grove. But one night, under cover of darkness, and further concealed in a most cunning disguisement, a desperate burglar slid into his happy home, and robbed them all of everything. And darker yet to tell, the blacksmith himself did ignorantly conduct this burglar into his family's heart. It was the Bottle Conjuror! Upon the opening of that fatal cork, forth flew the fiend, and shrivelled up his home. Now, for prudent, most wise, and economic reasons, the blacksmith's shop was in the basement of his dwelling, but with a separate entrance to it; so that always had the young and loving healthy wife listened with no unhappy nervousness, but with vigorous pleasure, to the stout ringing of her young-armed old husband's hammer; whose reverberations, muffled by passing through the floors and walls, came up to her, not unsweetly, in her nursery; and so, to stout Labor's iron lullaby, the blacksmith's infants were rocked to slumber. Oh, woe on woe! Oh, Death, why canst thou not sometimes be timely? Hadst thou taken this old blacksmith to thyself ere his full ruin came upon him, then had the young widow had a delicious grief, and her orphans a truly venerable, legendary sire to dream of in their after years; and all of them a care-killing competency."
+   },
+   "lane": {
+    "h1": "Herman Melville - Moby-Dick",
+    "p": "Availing himself of the mild, summer-cool weather that now reigned in these latitudes, and in preparation for the peculiarly active pursuits shortly to be anticipated, Perth, the begrimed, blistered old blacksmith, had not removed his portable forge to the hold again, after concluding his contributory work for Ahab's leg, but still retained it on deck, fast lashed to ringbolts by the foremast; being now almost incessantly invoked by the headsmen, and harpooneers, and bowsmen to do some little job for them; altering, or repairing, or new shaping their various weapons and boat furniture. Often he would be surrounded by an eager circle, all waiting to be served; holding boat-spades, pike-heads, harpoons, and lances, and jealously watching his every sooty movement, as he toiled. Nevertheless, this old man's was a patient hammer wielded by a patient arm. No murmur, no impatience, no petulance did come from him. Silent, slow, and solemn; bowing over still further his chronically broken back, he toiled away, as if toil were life itself, and the heavy beating of his hammer the heavy beating of his heart. And so it was.\u2014Most miserable! A peculiar walk in this old man, a certain slight but painful appearing yawing in his gait, had at an early period of the voyage excited the curiosity of the mariners. And to the importunity of their persisted questionings he had finally given in; and so it came to pass that every one now knew the shameful story of his wretched fate. Belated, and not innocently, one bitter winter's midnight, on the road running between two country towns, the blacksmith half-stupidly felt the deadly numbness stealing over him, and sought refuge in a leaning, dilapidated barn. The issue was, the loss of the extremities of both feet. Out of this revelation, part by part, at last came out the four acts of the gladness, and the one long, and as yet uncatastrophied fifth act of the grief of his life's drama. He was an old man, who, at the age of nearly sixty, had postponedly encountered that thing in sorrow's technicals called ruin. He had been an artisan of famed excellence, and with plenty to do; owned a house and garden; embraced a youthful, daughter-like, loving wife, and three blithe, ruddy children; every Sunday went to a cheerful-looking church, planted in a grove. But one night, under cover of darkness, and further concealed in a most cunning disguisement, a desperate burglar slid into his happy home, and robbed them all of everything. And darker yet to tell, the blacksmith himself did ignorantly conduct this burglar into his family's heart. It was the Bottle Conjuror! Upon the opening of that fatal cork, forth flew the fiend, and shrivelled up his home. Now, for prudent, most wise, and economic reasons, the blacksmith's shop was in the basement of his dwelling, but with a separate entrance to it; so that always had the young and loving healthy wife listened with no unhappy nervousness, but with vigorous pleasure, to the stout ringing of her young-armed old husband's hammer; whose reverberations, muffled by passing through the floors and walls, came up to her, not unsweetly, in her nursery; and so, to stout Labor's iron lullaby, the blacksmith's infants were rocked to slumber. Oh, woe on woe! Oh, Death, why canst thou not sometimes be timely? Hadst thou taken this old blacksmith to thyself ere his full ruin came upon him, then had the young widow had a delicious grief, and her orphans a truly venerable, legendary sire to dream of in their after years; and all of them a care-killing competency."
+   },
+   "lane_engine": "native",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://www.debian.org/",
+   "ref_ms": 1107,
+   "lane_ms": 659,
+   "ref": {
+    "h1": "Debian",
+    "p": ""
+   },
+   "lane": {
+    "h1": "Debian",
+    "p": ""
+   },
+   "lane_engine": "native",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://www.rust-lang.org/",
+   "ref_ms": 1165,
+   "lane_ms": 440,
+   "ref": {
+    "h1": "Rust",
+    "p": "Version 1.101.0"
+   },
+   "lane": {
+    "h1": "Rust",
+    "p": "Version 1.101.0"
+   },
+   "lane_engine": "native",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://danluu.com/",
+   "ref_ms": 893,
+   "lane_ms": 1100,
+   "ref": {
+    "h1": null,
+    "p": null
+   },
+   "lane": {
+    "h1": null,
+    "p": null
+   },
+   "lane_engine": "Chromium 159.0.8154.58",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://lwn.net/",
+   "ref_ms": 961,
+   "lane_ms": 1189,
+   "ref": {
+    "h1": "Welcome to LWN.net",
+    "p": ""
+   },
+   "lane": {
+    "h1": "Welcome to LWN.net",
+    "p": ""
+   },
+   "lane_engine": "native",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  },
+  {
+   "url": "https://www.kernel.org/",
+   "ref_ms": 989,
+   "lane_ms": 124,
+   "ref": {
+    "h1": "The Linux Kernel Archives",
+    "p": null
+   },
+   "lane": {
+    "h1": "The Linux Kernel Archives",
+    "p": null
+   },
+   "lane_engine": "native",
+   "ref_error": null,
+   "lane_error": null,
+   "agree": true
+  }
+ ]
+}
