@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>autofocus-active-element</title></head><body><input id="a" value="1"><input id="b" value="2" autofocus><p id="r"></p><script>const active=document.activeElement;document.querySelector("#r").textContent=[active?active.id:"none",document.querySelector("#b").hasAttribute("autofocus")].join("|");</script></body></html>

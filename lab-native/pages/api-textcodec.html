@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>api-textcodec</title></head><body><p id="r"></p><script>const bytes=new TextEncoder().encode("h\u00e9llo");const text=new TextDecoder().decode(bytes);document.querySelector("#r").textContent=bytes.length+"|"+text+"|"+bytes[1];</script></body></html>

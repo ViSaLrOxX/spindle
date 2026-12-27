@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>clock-now</title></head><body><p id="r"></p><script>const t=Date.now();const p=performance.now();document.querySelector("#r").textContent=[t>1700000000000?"recent":"stale",typeof p].join("|");</script></body></html>

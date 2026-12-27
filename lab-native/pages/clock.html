@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>clock</title></head><body><p id="n"></p><script>const start=Date.now();let ticks=0;const h=setInterval(()=>{ticks++;if(ticks===60){clearInterval(h);document.querySelector('#n').textContent=String(Math.round((Date.now()-start)/10));document.body.setAttribute('data-done','1');}},16);</script></body></html>

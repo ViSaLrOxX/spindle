@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>api-microtask-order</title></head><body><p id="r"></p><script>const seen=[];queueMicrotask(()=>seen.push("micro"));Promise.resolve().then(()=>seen.push("promise"));setTimeout(()=>{document.querySelector("#r").textContent=seen.join(",");},0);</script></body></html>
