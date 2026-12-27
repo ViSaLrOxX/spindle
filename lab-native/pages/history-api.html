@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>history-api</title></head><body><p id="r"></p><script>history.pushState({step:1},"","/step-one");const first=location.pathname;history.replaceState({step:2},"","/step-two");document.querySelector("#r").textContent=first+"|"+location.pathname+"|"+history.length;</script></body></html>

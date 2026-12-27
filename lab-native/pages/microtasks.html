@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>microtasks</title></head><body><p id="t"></p><script>let o=[];setTimeout(()=>{o.push('timer');document.querySelector('#t').textContent=o.join(',');document.body.setAttribute('data-done','1');},0);Promise.resolve().then(()=>o.push('promise'));queueMicrotask(()=>o.push('micro'));o.push('sync');</script></body></html>

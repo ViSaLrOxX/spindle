@@ -1,0 +1,1 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>hashchange-event</title></head><body><p id="r"></p><script>const seen=[];window.addEventListener("hashchange",()=>seen.push("hash:"+location.hash));location.hash="#step";setTimeout(()=>{document.querySelector("#r").textContent=seen.join(",")||"none";},0);</script></body></html>
