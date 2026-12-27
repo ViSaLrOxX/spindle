@@ -1,0 +1,16 @@
+{
+  "name": "spindle-browser",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Static-first page capture with isolated Chromium rendering",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --check browser/render.mjs && node --test browser/spare.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
