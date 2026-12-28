@@ -867,6 +867,13 @@
     if (name === ":disabled") return formDisabled(element);
     if (name === ":enabled") return !formDisabled(element);
     if (name === ":checked") return element.hasAttribute("checked") || (element.tagName && element.tagName.toLowerCase() === "option" && element.hasAttribute("selected"));
+    if (name === ":focus" || name === ":focus-visible" || name === ":focus-within") {
+      const doc = g.document || element.ownerDocument || null;
+      const active = doc ? doc.activeElement : null;
+      if (!active) return false;
+      if (name !== ":focus-within") return active === element;
+      return active === element || (typeof element.contains === "function" && element.contains(active));
+    }
     if (stateful.includes(name)) return false;
     throw new Error("selector " + raw + " needs matching this engine does not do");
   };
@@ -1279,6 +1286,7 @@
       if (!/(^|,)\s*(:root|html)\s*(,|$)/.test(rule.selector)) continue;
       for (const [name, value] of Object.entries(rule.body)) if (name.startsWith("--")) customs[name] = value;
     }
+    const statefulSheet = collected.some((rule) => /:(focus|focus-visible|focus-within|hover|active|visited|target)\b/.test(rule.selector));
     const rules = collected
       .map((rule, index) => ({ rule, index, score: specificity(rule.selector) }))
       .sort((a, b) => a.score - b.score || a.index - b.index)
@@ -1335,6 +1343,7 @@
       },
     });
     fixed("getComputedStyle", (element, pseudo) => {
+      if (statefulSheet) styleCache = new WeakMap();
       const style = pseudo === undefined || pseudo === null || pseudo === "" ? styleOf(element, rules) : pseudoStyle(element, rules, String(pseudo));
       const used = (side) => {
         if (side === "width" && (style["min-width"] || style["max-width"])) {
