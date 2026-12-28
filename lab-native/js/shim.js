@@ -746,7 +746,7 @@
           if (/^-?[0-9.]+(px|em|rem)$/i.test(part)) { lengths.push(part); continue; }
           colour = part;
         }
-        if (lengths.length < 2) throw new Error("a box-shadow with fewer than two offsets is not something this engine can place");
+        if (lengths.length < 2) return value;
         const offsets = [lengths[0], lengths[1], lengths[2] || "0px", lengths[3] || "0px"];
         return (colour ? normaliseColour(colour) + " " : "") + offsets.join(" ") + (inset ? " inset" : "");
       }).join(", ");
@@ -778,7 +778,7 @@
           if (/^-?[0-9.]+(px|em|rem)$/i.test(part)) { lengths.push(part); continue; }
           colour = part;
         }
-        if (lengths.length < 2) throw new Error("a text-shadow with fewer than two offsets is not something this engine can place");
+        if (lengths.length < 2) return value;
         const offsets = [lengths[0], lengths[1], lengths[2] || "0px"];
         return (colour ? normaliseColour(colour) + " " : "") + offsets.join(" ");
       }).join(", ");
@@ -815,7 +815,11 @@
         out[name] = value;
         continue;
       }
-      expand(out, name, withVars(value));
+      try {
+        expand(out, name, withVars(value));
+      } catch (error) {
+        // an undefined custom property makes the declaration invalid, as in a browser
+      }
     }
     return out;
   };
@@ -849,9 +853,22 @@
     }
     return false;
   };
+  const nthIndex = (expression, position) => {
+    const text = String(expression).replace(/\s+/g, "").toLowerCase();
+    if (text === "odd") return position % 2 === 1;
+    if (text === "even") return position % 2 === 0;
+    if (/^[+-]?\d+$/.test(text)) return position === Number(text);
+    const step = /^([+-]?\d*)n([+-]\d+)?$/.exec(text);
+    if (!step) return null;
+    const a = step[1] === "" || step[1] === "+" ? 1 : step[1] === "-" ? -1 : Number(step[1]);
+    const b = step[2] ? Number(step[2]) : 0;
+    if (a === 0) return position === b;
+    const delta = position - b;
+    return delta % a === 0 && delta / a >= 0;
+  };
   const pseudoOf = (element, raw) => {
     const name = raw.toLowerCase();
-    const nth = /^:(nth-child|nth-of-type)\(\s*(\d+)\s*\)$/.exec(name);
+    const nth = /^:(nth-child|nth-of-type|nth-last-child|nth-last-of-type)\(([^)]*)\)$/.exec(name);
     if (name === ":root") return element === g.document.documentElement;
     if (name === ":first-child") return siblings(element)[0] === element;
     if (name === ":last-child") { const list = siblings(element); return list[list.length - 1] === element; }
@@ -860,8 +877,21 @@
       return (name === ":first-of-type" ? same[0] : same[same.length - 1]) === element;
     }
     if (nth) {
-      const list = nth[1] === "nth-child" ? siblings(element) : siblings(element).filter((node) => node.tagName === element.tagName);
-      return list.indexOf(element) === Number(nth[2]) - 1;
+      const typed = nth[1].includes("of-type");
+      const list = typed ? siblings(element).filter((node) => node.tagName === element.tagName) : siblings(element);
+      const at = list.indexOf(element);
+      if (at < 0) return false;
+      const fromEnd = nth[1].startsWith("nth-last");
+      const verdict = nthIndex(nth[2], fromEnd ? list.length - at : at + 1);
+      if (verdict === null) throw new Error("selector " + raw + " needs matching this engine does not do");
+      return verdict;
+    }
+    if (name === ":only-child") return siblings(element).length === 1;
+    if (name === ":only-of-type") return siblings(element).filter((node) => node.tagName === element.tagName).length === 1;
+    if (name === ":empty") return element.childNodes.length === 0;
+    if (name.startsWith(":is(") || name.startsWith(":where(")) {
+      const inner = raw.slice(raw.indexOf("(") + 1, raw.lastIndexOf(")"));
+      return inner.split(",").some((part) => matchesSimple(element, part.trim()) === true);
     }
     if (name.startsWith(":not(")) return !(matchesSimple(element, raw.slice(5, raw.lastIndexOf(")"))));
     if (name === ":disabled") return formDisabled(element);
@@ -874,6 +904,9 @@
       if (name !== ":focus-within") return active === element;
       return active === element || (typeof element.contains === "function" && element.contains(active));
     }
+    if (name === ":link") return element.tagName && element.tagName.toLowerCase() === "a" && element.hasAttribute("href");
+    if (name === ":before" || name === ":after" || name === ":first-line" || name === ":first-letter") return false;
+    if (name.startsWith(":-") || name === ":host" || name === ":host-context") return false;
     if (stateful.includes(name)) return false;
     throw new Error("selector " + raw + " needs matching this engine does not do");
   };
@@ -1001,6 +1034,19 @@
     const cleaned = dropAtBlocks(stripConditionalBlocks(uncommented, mediaMatches || (() => true)), "font-face|keyframes|-webkit-keyframes|page|counter-style|font-feature-values");
     const pattern = /([^{}]+)\{([^{}]*)\}/g;
     let match;
+    const seedPattern = /([^{}]+)\{([^{}]*)\}/g;
+    let seed;
+    while ((seed = seedPattern.exec(cleaned))) {
+      const selector = seed[1].trim();
+      if (!/(^|,)\s*(:root|html)\s*(,|$)/.test(selector)) continue;
+      for (const declaration of seed[2].split(";")) {
+        const at = declaration.indexOf(":");
+        if (at < 0) continue;
+        const name = declaration.slice(0, at).trim();
+        if (!name.startsWith("--")) continue;
+        customs[name] = declaration.slice(at + 1).trim();
+      }
+    }
     while ((match = pattern.exec(cleaned))) {
       const selectors = match[1].split(",").map((s) => s.trim()).filter(Boolean);
       const body = declarations(match[2]);
@@ -1039,6 +1085,7 @@
   const sheetMedia = (query) => {
     const text = String(query).trim().toLowerCase();
     if (!text || text === "all" || text === "screen") return true;
+    if (/^(only\s+)?(print|speech|aural|braille|embossed|handheld|projection|tty|tv)\b/.test(text)) return false;
     const features = text.replace(/^screen and\s*/, "").match(/\(([^)]+)\)/g) || [];
     let answer = true;
     for (const feature of features) {
@@ -1085,6 +1132,8 @@
       return collected;
     };
     for (const style of document.querySelectorAll("style")) {
+      const media = style.getAttribute("media");
+      if (media && !sheetMedia(media)) continue;
       const text = style.textContent || "";
       rules.push(...importRules(text, 0));
       rules.push(...parseSheet(text.replace(/@import[^;]+;/gi, ""), sheetMedia));
@@ -1093,6 +1142,8 @@
       const href = link.getAttribute("href") || "";
       const kind = href ? sheetType(href) : "";
       if (!cssTypes.includes(kind)) continue;
+      const media = link.getAttribute("media");
+      if (media && !sheetMedia(media)) continue;
       const body = href ? g.__read(href) : null;
       if (body === null || body === undefined) {
         note("stylesheet " + href + " was not available");
@@ -1181,7 +1232,14 @@
       if (rule.selector.slice(at).trim().toLowerCase() !== name) continue;
       const head = rule.selector.slice(0, at).trim() || "*";
       if (matchesSimple(element, head) !== true) continue;
-      for (const [prop, value] of Object.entries(rule.body)) if (!prop.startsWith("!")) own[prop] = withVars(value);
+      for (const [prop, value] of Object.entries(rule.body)) {
+        if (prop.startsWith("!")) continue;
+        try {
+          own[prop] = withVars(value);
+        } catch (error) {
+          // undefined custom property: declaration invalid
+        }
+      }
     }
     const computed = Object.assign({}, defaults, { content: "normal" });
     const base = styleOf(element, rules);
@@ -1197,14 +1255,28 @@
     for (const rule of rules) {
       if (rule.selector.includes("::")) continue;
       if (matchesSimple(element, rule.selector) !== true) continue;
-      for (const [name, value] of Object.entries(rule.body)) if (!name.startsWith("!")) own[name] = withVars(value);
+      for (const [name, value] of Object.entries(rule.body)) {
+        if (name.startsWith("!")) continue;
+        try {
+          own[name] = withVars(value);
+        } catch (error) {
+          // an undefined custom property makes the declaration invalid, as in a browser
+        }
+      }
     }
     const inline = element.getAttribute("style");
     if (inline) Object.assign(own, declarations(inline));
     for (const rule of rules) {
       if (rule.selector.includes("::")) continue;
       if (matchesSimple(element, rule.selector) !== true) continue;
-      for (const [name, value] of Object.entries(rule.body)) if (name.startsWith("!")) own[name.slice(1)] = withVars(value);
+      for (const [name, value] of Object.entries(rule.body)) {
+        if (!name.startsWith("!")) continue;
+        try {
+          own[name.slice(1)] = withVars(value);
+        } catch (error) {
+          // undefined custom property: declaration invalid
+        }
+      }
     }
     const computed = Object.assign({}, defaults);
     computed.display = inlineTags.has(element.tagName.toLowerCase()) ? "inline" : "block";
@@ -1235,6 +1307,10 @@
       const bare = element.tagName.toLowerCase();
       const heavy = /^h[1-6]$/.test(bare) || bare === "th" || bare === "b" || bare === "strong" || bare === "dt";
       if (heavy && own["font-weight"] === undefined) computed["font-weight"] = "700";
+      const headingSizes = { h1: "2em", h2: "1.5em", h3: "1.17em", h4: "1em", h5: "0.83em", h6: "0.67em" };
+      if (headingSizes[bare] && own["font-size"] === undefined) {
+        computed["font-size"] = Number((inheritedFontSize * parseFloat(headingSizes[bare])).toFixed(4)) + "px";
+      }
       if (bare === "a" && element.hasAttribute("href") && own["text-decoration-line"] === undefined && own["text-decoration"] === undefined) {
         computed["text-decoration-line"] = "underline";
       }
@@ -1266,6 +1342,8 @@
       if (vh) computed[name] = (Number(vh[1]) * viewHeight) / 100 + "px";
       const vmin = /^([\d.]+)vmin$/.exec(text);
       if (vmin) computed[name] = (Number(vmin[1]) * Math.min(viewWidth, viewHeight)) / 100 + "px";
+      const pt = /^([\d.]+)pt$/.exec(text);
+      if (pt) computed[name] = Number(((Number(pt[1]) * 4) / 3).toFixed(4)) + "px";
       const vmax = /^([\d.]+)vmax$/.exec(text);
       if (vmax) computed[name] = (Number(vmax[1]) * Math.max(viewWidth, viewHeight)) / 100 + "px";
       if (name === "font-size") {
@@ -1441,6 +1519,9 @@
         get(target, property, receiver) {
           if (typeof property !== "string" || property in target) return Reflect.get(target, property, receiver);
           if (!/^[a-zA-Z][a-zA-Z0-9]*$/.test(property)) return Reflect.get(target, property, receiver);
+          const kebab = property.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase());
+          if (kebab in target) return Reflect.get(target, kebab, receiver);
+          if (kebab === "background-color") return "rgba(0, 0, 0, 0)";
           note("computed style " + property);
           throw new Error("computed style " + property + " is not a property this engine models");
         },
