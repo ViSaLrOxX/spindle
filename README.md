@@ -6,15 +6,16 @@ Spindle is a headless tool for reading pages and capturing evidence. It is not a
 
 ## Start here
 
-Build from source with Go 1.26.6 or later. The release archive also includes native builds for macOS and Linux.
+Build from source with Go 1.26.6 or later, and Node 22 or newer for the build step that generates the embedded engine's bytecode. The release archive includes ready-built binaries for macOS and Linux, so a build is only needed when you work on the source.
 
 ```sh
+sh native/build.sh
 CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags='-s -w' -o spindle .
 sh spindle.sh snapshot 'https://example.com/'
 sh spindle.sh extract --spec '{"heading":"h1","title":"title"}' 'https://example.com/'
 ```
 
-The static commands do not need Node or Chrome.
+Run `native/build.sh` before the first build: it installs the helper packages, bundles the DOM library and the page shim, and compiles both to the bytecode the binary embeds. A plain `go build` on a fresh checkout fails without it. The build step needs Node; running the static commands needs neither Node nor Chrome.
 
 To run `render`, `compare`, `serve --render`, or a `smart` job that needs JavaScript, install Node 22 or newer and Google Chrome, then run `npm ci` in the extracted folder. On Linux, the default browser path is `/usr/bin/google-chrome`. Set `CHROME_BIN` to an absolute path for another compatible Chromium installation. Keep Chromium's sandbox available. On Linux, Spindle must run as an unprivileged user and checks Chromium's sandbox status before capturing a page.
 
@@ -102,7 +103,7 @@ See [measurements](docs/BENCHMARKS.md), [design and upstream review](docs/DESIGN
 
 `render --native` answers a page with an embedded JavaScript engine before it starts Chromium. When the engine can answer, it returns the same snapshot fields in a few tens of milliseconds; when it cannot, it declines and Chromium runs instead, so the field values are never a guess. Without the flag nothing changes.
 
-The engine runs in a separate process with its own user, network, IPC and mount namespaces, and reads nothing itself. The page and every script, stylesheet or fetch it asks for arrive from the parent process over a pipe, and the parent applies the same URL policy it applies to the browser.
+The engine runs in a separate process with its own user, network, IPC and mount namespaces, and reads nothing itself. Those namespaces are Linux features, so the lane is Linux-only: on macOS and other platforms it declines every page and Chromium answers, rather than running page script without that isolation. The page and every script, stylesheet or fetch it asks for arrive from the parent process over a pipe, and the parent applies the same URL policy it applies to the browser.
 
 It declines rather than approximates. A page goes to Chromium when it reads the wall clock, needs layout the engine does not compute, loads a script that could not be fetched, reports a size that only the viewport decides, or uses a stylesheet that arrived with a type a browser would refuse.
 
