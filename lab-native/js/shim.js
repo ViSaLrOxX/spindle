@@ -1268,6 +1268,10 @@
       if (vmin) computed[name] = (Number(vmin[1]) * Math.min(viewWidth, viewHeight)) / 100 + "px";
       const vmax = /^([\d.]+)vmax$/.exec(text);
       if (vmax) computed[name] = (Number(vmax[1]) * Math.max(viewWidth, viewHeight)) / 100 + "px";
+      if (name === "font-size") {
+        const percent = /^([\d.]+)%$/.exec(text);
+        if (percent) computed[name] = Number(((Number(percent[1]) * inheritedFontSize) / 100).toFixed(4)) + "px";
+      }
     }
     for (const name of colourProps) {
       if (typeof computed[name] === "string") computed[name] = normaliseColour(computed[name]);
