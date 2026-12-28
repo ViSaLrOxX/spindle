@@ -1,10 +1,12 @@
 # Performance and compatibility
 
+**Which numbers are current.** Only two sections describe the build in this repository: [278 pages on one machine](#278-pages-on-one-machine) for the lane, and [Where the lane's own time goes](#where-the-lanes-own-time-goes) for the phase split. Everything else, including the sections named 0.1.1 to 0.1.5 and the matched static, cold JavaScript, Web Platform Tests and public replay sections, records earlier builds and is kept for the record. Those figures were correct for the build they name and are not current measurements of this one.
+
 **Correction to cold-start comparisons.** Blood's "44 ms" and "33 to 46 ms" cold times below, and every cold comparison built on them, came from running its binary out of a slow network-mounted folder. From local disk the same binary takes about 7 ms on the scripted fixture (7.25 ms against 46.33 ms from the folder, 15 interleaved runs, [trials](../measurements/disk-effect.json)). Spindle's Chromium path measured 943 ms from local disk and 989 ms from the folder. Blood is much further ahead on cold start than the older sections say. The static throughput tests time long-running services and were not rerun.
 
 ## Bottom line
 
-On two local HTML extraction fixtures, Spindle was **1.86–2.07× faster** than the tuned Blood Browser 0.1.3 control and used **about 29% less sampled peak PSS**. Both returned the same four CSS field values on every measured page. In the same lab, Spindle was **about 26× slower** to run a cold JavaScript extraction. This is a win for a static-first workflow, not a faster general browser.
+This section describes the 0.1.0 build and is kept for the record. On two local HTML extraction fixtures, Spindle was **1.86–2.07× faster** than the tuned Blood Browser 0.1.3 control and used **about 29% less sampled peak PSS**. Both returned the same four CSS field values on every measured page. In the same lab, Spindle was **about 26× slower** to run a cold JavaScript extraction, which the 0.1.0 build answered only through Chromium. The current build answers that path with the embedded lane as well; see the last section for its numbers. This is a win for a static-first workflow, not a faster general browser.
 
 ## Matched static extraction
 
