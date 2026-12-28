@@ -587,7 +587,26 @@
     if (current) out.push(current);
     return out;
   };
+  const colourFunctions = (text) => {
+    let out = String(text);
+    for (let round = 0; round < 8 && out.includes("light-dark("); round += 1) {
+      const at = out.indexOf("light-dark(");
+      let nesting = 0;
+      let end = -1;
+      for (let i = at + 10; i < out.length; i += 1) {
+        if (out[i] === "(") nesting += 1;
+        else if (out[i] === ")") { nesting -= 1; if (nesting === 0) { end = i; break; } }
+      }
+      if (end < 0) break;
+      const inner = out.slice(at + 11, end);
+      const parts = splitTopLevel(inner, ",");
+      const picked = parts.length > 1 ? parts[0].trim() : inner.trim();
+      out = out.slice(0, at) + picked + out.slice(end + 1);
+    }
+    return out;
+  };
   const expand = (out, name, value) => {
+    if (typeof value === "string" && value.includes("light-dark(")) value = colourFunctions(value);
     if (name === "transition") {
       const items = String(value).split(",").map((item) => item.trim()).filter(Boolean);
       if (!items.length) return;
@@ -799,6 +818,16 @@
   const declarations = (text, seedCustoms) => {
     const out = {};
     const parts = String(text).split(";");
+    if (!seedCustoms) {
+      for (const part of parts) {
+        const at = part.indexOf(":");
+        if (at < 0) continue;
+        const name = part.slice(0, at).trim().toLowerCase();
+        if (!name.startsWith("--")) continue;
+        const value = part.slice(at + 1).trim();
+        if (value && elementValues[name] === undefined) elementValues[name] = value;
+      }
+    }
     if (seedCustoms) {
       for (const part of parts) {
         const at = part.indexOf(":");
@@ -838,15 +867,72 @@
     return ids * 100 + classes * 10 + tags;
   };
   let styleCache = new WeakMap();
+  let elementValues = {};
   const rawFontSize = new WeakMap();
   let customs = {};
+  const splitTopLevel = (text, separators) => {
+    const out = [];
+    let depth = 0;
+    let held = "";
+    for (const character of String(text)) {
+      if (character === "(" || character === "[") depth += 1;
+      if (character === ")" || character === "]") depth -= 1;
+      if (depth === 0 && separators.includes(character)) { out.push(held); held = ""; continue; }
+      held += character;
+    }
+    out.push(held);
+    return out;
+  };
+  const INVALID = "\u0000invalid";
   const withVars = (value) => {
     if (typeof value !== "string" || !value.includes("var(")) return value;
-    return value.replace(/var\(\s*(--[A-Za-z0-9_-]+)\s*(?:,\s*([^)]*))?\)/g, (_whole, name, fallback) => {
-      if (customs[name] !== undefined) return customs[name];
-      if (fallback !== undefined) return fallback.trim();
-      throw new Error("custom property " + name + " has no value this engine can see");
-    });
+    const walk = (text, depth) => {
+      if (depth > 12 || !String(text).includes("var(")) return text;
+      let out = "";
+      let index = 0;
+      for (;;) {
+        const at = text.indexOf("var(", index);
+        if (at < 0) { out += text.slice(index); break; }
+        out += text.slice(index, at);
+        let nesting = 0;
+        let end = -1;
+        for (let i = at + 3; i < text.length; i++) {
+          if (text[i] === "(") nesting += 1;
+          else if (text[i] === ")") { nesting -= 1; if (nesting === 0) { end = i; break; } }
+        }
+        if (end < 0) { out += text.slice(at); break; }
+        const parts = splitTopLevel(text.slice(at + 4, end), ",");
+        const name = parts[0].trim();
+        const fallback = parts.length > 1 ? parts.slice(1).join(",").trim() : undefined;
+        const resolve = (property) => {
+          const raw = customs[property] !== undefined ? customs[property] : elementValues[property];
+          if (raw === undefined) return undefined;
+          const trimmed = String(raw).trim();
+          if (trimmed === "" || trimmed === "initial" || trimmed === "unset") return INVALID;
+          try {
+            const expanded = walk(raw, depth + 1);
+            return expanded.includes(INVALID) ? INVALID : expanded;
+          } catch (error) {
+            return INVALID;
+          }
+        };
+        let replacement = resolve(name);
+        if (replacement === undefined || replacement === INVALID) {
+          if (fallback !== undefined) {
+            replacement = walk(fallback, depth + 1);
+            if (replacement.includes(INVALID)) throw new Error("custom property " + name + " is invalid here");
+          } else {
+            throw new Error("custom property " + name + " has no value this engine can see");
+          }
+        }
+        out += replacement;
+        index = end + 1;
+      }
+      return out;
+    };
+    const answer = walk(String(value), 0);
+    if (answer.includes(INVALID)) throw new Error("a custom property here is invalid, as a browser would treat it");
+    return answer;
   };
   const siblings = (element) => Array.from(element.parentElement ? element.parentElement.children : []);
   const stateful = [":hover", ":focus", ":active", ":visited", ":focus-within", ":focus-visible", ":target"];
@@ -877,6 +963,9 @@
   };
   const pseudoOf = (element, raw) => {
     const name = raw.toLowerCase();
+    const opens = (raw.match(/\(/g) || []).length;
+    const closes = (raw.match(/\)/g) || []).length;
+    if (opens !== closes) return null;
     const nth = /^:(nth-child|nth-of-type|nth-last-child|nth-last-of-type)\(([^)]*)\)$/.exec(name);
     if (name === ":root") return element === g.document.documentElement;
     if (name === ":first-child") return siblings(element)[0] === element;
@@ -898,6 +987,10 @@
     if (name === ":only-child") return siblings(element).length === 1;
     if (name === ":only-of-type") return siblings(element).filter((node) => node.tagName === element.tagName).length === 1;
     if (name === ":empty") return element.childNodes.length === 0;
+    if (name.startsWith(":has(")) {
+      const inner = raw.slice(raw.indexOf("(") + 1, raw.lastIndexOf(")"));
+      return descendants(element).some((child) => splitTopLevel(inner, ",").some((part) => matchesSimple(child, part.trim()) === true));
+    }
     if (name.startsWith(":is(") || name.startsWith(":where(")) {
       const inner = raw.slice(raw.indexOf("(") + 1, raw.lastIndexOf(")"));
       return inner.split(",").some((part) => matchesSimple(element, part.trim()) === true);
@@ -919,6 +1012,36 @@
     if (stateful.includes(name)) return false;
     throw new Error("selector " + raw + " needs matching this engine does not do");
   };
+  const pseudoParts = (text) => {
+    const out = [];
+    for (let i = 0; i < text.length; i += 1) {
+      if (text[i] !== ":") continue;
+      if (text[i + 1] === ":") { i += 1; continue; }
+      let j = i + 1;
+      while (j < text.length && /[a-z-]/i.test(text[j])) j += 1;
+      if (j === i + 1) continue;
+      let end = j;
+      if (text[j] === "(") {
+        let depth = 0;
+        for (let k = j; k < text.length; k += 1) {
+          if (text[k] === "(") depth += 1;
+          else if (text[k] === ")") { depth -= 1; if (depth === 0) { end = k + 1; break; } }
+        }
+        if (end === j) end = text.length;
+      }
+      out.push(text.slice(i, end));
+      i = end - 1;
+    }
+    return out;
+  };
+  const descendants = (element) => {
+    const out = [];
+    const visit = (node) => {
+      for (const child of Array.from(node.children || [])) { out.push(child); visit(child); }
+    };
+    visit(element);
+    return out;
+  };
   const matchesSimple = (element, selector) => {
     const piece = selector.trim();
     if (!piece || piece === "*") return true;
@@ -931,7 +1054,8 @@
       const parent = element.parentElement;
       return parent ? matchesSimple(parent, rest) : false;
     }
-    const bare = piece.replace(/\[[^\]]*\]/g, "");
+    const pseudoFree = piece.replace(/::?[a-z-]+\([^()]*(?:\([^()]*\)[^()]*)*\)/gi, "");
+    const bare = pseudoFree.replace(/\[[^\]]*\]/g, "");
     if (bare.includes("+") || bare.includes("~")) return null;
     const splitTop = (text) => {
       const out = [];
@@ -965,11 +1089,11 @@
     }
     const id = /#([A-Za-z0-9_-]+)/.exec(bare);
     if (id && element.id !== id[1]) return false;
-    for (const pseudo of bare.match(/::?[a-z-]+(\([^)]*\))?/gi) || []) {
+    for (const pseudo of pseudoParts(piece)) {
       if (pseudo.startsWith("::")) continue;
       if (pseudoOf(element, pseudo) !== true) return false;
     }
-    for (const attr of piece.match(/\[[^\]]+\]/g) || []) {
+    for (const attr of pseudoFree.match(/\[[^\]]+\]/g) || []) {
       const body = attr.slice(1, -1).trim();
       const parsed = /^([A-Za-z0-9_:.-]+)\s*(?:([~^$*|]?=)\s*("(?:[^"]*)"|'(?:[^']*)'|[^\s]+))?$/.exec(body);
       if (!parsed) return false;
@@ -1058,8 +1182,6 @@
     const rules = [];
     const uncommented = String(text).replace(/\/\*[\s\S]*?\*\//g, "");
     const cleaned = dropAtBlocks(stripConditionalBlocks(uncommented, mediaMatches || (() => true)), "font-face|keyframes|-webkit-keyframes|page|counter-style|font-feature-values");
-    const pattern = /([^{}]+)\{([^{}]*)\}/g;
-    let match;
     const seedPattern = /([^{}]+)\{([^{}]*)\}/g;
     let seed;
     while ((seed = seedPattern.exec(cleaned))) {
@@ -1073,11 +1195,52 @@
         customs[name] = declaration.slice(at + 1).trim();
       }
     }
-    while ((match = pattern.exec(cleaned))) {
-      const selectors = match[1].split(",").map((s) => s.trim()).filter(Boolean);
-      const body = declarations(match[2], selectors.some(rootSelector));
-      for (const selector of selectors) rules.push({ selector, body });
-    }
+    const walk = (chunk, parentSelectors) => {
+      let index = 0;
+      while (index < chunk.length) {
+        const open = chunk.indexOf("{", index);
+        if (open < 0) break;
+        const selectorText = chunk.slice(index, open).trim();
+        let nesting = 0;
+        let end = -1;
+        for (let i = open; i < chunk.length; i += 1) {
+          if (chunk[i] === "{") nesting += 1;
+          else if (chunk[i] === "}") { nesting -= 1; if (nesting === 0) { end = i; break; } }
+        }
+        if (end < 0) break;
+        const inside = chunk.slice(open + 1, end);
+        const nestedAt = inside.indexOf("{");
+        let ownText = inside;
+        let nestedText = "";
+        if (nestedAt >= 0) {
+          const cut = inside.lastIndexOf(";", nestedAt);
+          ownText = cut >= 0 ? inside.slice(0, cut + 1) : "";
+          nestedText = cut >= 0 ? inside.slice(cut + 1) : inside;
+        }
+        if (selectorText.startsWith("@")) {
+          if (nestedText) walk(nestedText, parentSelectors);
+          index = end + 1;
+          continue;
+        }
+        const ownSelectors = splitTopLevel(selectorText, ",").map((part) => part.trim()).filter(Boolean);
+        let resolved = ownSelectors;
+        if (parentSelectors) {
+          resolved = [];
+          for (const parent of parentSelectors) {
+            for (const selector of ownSelectors) {
+              resolved.push(selector.includes("&") ? selector.replace(/&/g, parent) : parent + " " + selector);
+            }
+          }
+        }
+        if (ownText.trim() && resolved.length) {
+          const body = declarations(ownText, resolved.some(rootSelector));
+          for (const selector of resolved) rules.push({ selector, body });
+        }
+        if (nestedText) walk(nestedText, resolved);
+        index = end + 1;
+      }
+    };
+    walk(cleaned, null);
     return rules;
   };
   const cssTypes = ["text/css", ""];
@@ -1098,6 +1261,21 @@
       if (size[4] === "em" || size[4] === "rem") limit *= 16;
       return size[1] === "min" ? base >= limit : base <= limit;
     }
+    const range = /^(width|height)\s*(>=|<=|>|<)\s*([\d.]+)(px|em|rem)?$/.exec(text);
+    const reversed = /^([\d.]+)(px|em|rem)?\s*(>=|<=|>|<)\s*(width|height)$/.exec(text);
+    if (range || reversed) {
+      const feature = range ? range[1] : reversed[4];
+      const operator = range ? range[2] : reversed[3];
+      const raw = range ? range[3] : reversed[1];
+      const unit = range ? range[4] : reversed[2];
+      let limit = Number(raw);
+      if (unit === "em" || unit === "rem") limit *= 16;
+      const base = feature === "width" ? width : height;
+      if (operator === ">=") return base >= limit;
+      if (operator === "<=") return base <= limit;
+      if (operator === ">") return base > limit;
+      return base < limit;
+    }
     const plain = /^([a-z-]+)\s*:\s*([a-z0-9-]+)$/.exec(text);
     if (!plain) return null;
     const [name, value] = [plain[1], plain[2]];
@@ -1109,7 +1287,8 @@
     return null;
   };
   const sheetMedia = (query) => {
-    const text = String(query).trim().toLowerCase();
+    let text = String(query).trim().toLowerCase();
+    if (text.startsWith("not ") && text.includes(" and ")) return !sheetMedia(text.slice(4).replace(/^all\s+and\s+/, ""));
     if (!text || text === "all" || text === "screen") return true;
     if (/^(only\s+)?(print|speech|aural|braille|embossed|handheld|projection|tty|tv)\b/.test(text)) return false;
     const features = text.replace(/^screen and\s*/, "").match(/\(([^)]+)\)/g) || [];
@@ -1487,6 +1666,7 @@
       g.Element.prototype[name] = () => unsupported(name);
     }
 
+    elementValues = {};
     const collected = collectSheet(document);
     customs = {};
     for (const rule of collected) {
