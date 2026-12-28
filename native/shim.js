@@ -880,12 +880,23 @@
   const matchesSimple = (element, selector) => {
     const piece = selector.trim();
     if (!piece || piece === "*") return true;
+    if (piece.includes(">")) {
+      const parts = piece.split(/\s*>\s*/).map((part) => part.trim()).filter(Boolean);
+      const last = parts[parts.length - 1];
+      const rest = parts.slice(0, -1).join(" ").trim();
+      if (!matchesSimple(element, last)) return false;
+      if (!rest) return true;
+      const parent = element.parentElement;
+      return parent ? matchesSimple(parent, rest) : false;
+    }
     const bare = piece.replace(/\[[^\]]*\]/g, "");
-    if (bare.includes(">") || bare.includes("+") || bare.includes("~")) return null;
+    if (bare.includes("+") || bare.includes("~")) return null;
     const parts = piece.split(/\s+/);
     if (parts.length > 1) {
       const rest = parts.slice(0, -1).join(" ");
-      if (!element.parentElement || matchesSimple(element.parentElement, rest) !== true) return false;
+      let held = element.parentElement;
+      while (held && matchesSimple(held, rest) !== true) held = held.parentElement;
+      if (!held) return false;
       return matchesSimple(element, parts[parts.length - 1]);
     }
     const tag = /^[a-z][a-z0-9-]*/i.exec(bare.trim());
@@ -1187,6 +1198,14 @@
       }
     }
     const inheritedFontSize = Number.parseFloat(computed["font-size"]) || 16;
+    if (element.tagName) {
+      const bare = element.tagName.toLowerCase();
+      const heavy = /^h[1-6]$/.test(bare) || bare === "th" || bare === "b" || bare === "strong" || bare === "dt";
+      if (heavy && own["font-weight"] === undefined) computed["font-weight"] = "700";
+      if (bare === "a" && element.hasAttribute("href") && own["text-decoration-line"] === undefined && own["text-decoration"] === undefined) {
+        computed["text-decoration-line"] = "underline";
+      }
+    }
     Object.assign(computed, own);
     if (element.tagName && own["font-size"] === undefined) {
       const tag = element.tagName.toLowerCase();
