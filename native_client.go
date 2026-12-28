@@ -11,7 +11,6 @@ import (
 	"os/exec"
 	"strconv"
 	"sync"
-	"syscall"
 	"time"
 
 	"spindle.local/browser/native"
@@ -64,12 +63,11 @@ func lane(timeout time.Duration) (*nativeLane, error) {
 func (l *nativeLane) start() error {
 	cmd := exec.Command(l.binary, "--native-worker")
 	cmd.Env = []string{"SPINDLE_NATIVE_SANDBOX=1", "SPINDLE_HOST_LOCALE=" + hostLocale()}
-	cmd.SysProcAttr = &syscall.SysProcAttr{
-		Cloneflags:                 syscall.CLONE_NEWUSER | syscall.CLONE_NEWNET | syscall.CLONE_NEWIPC | syscall.CLONE_NEWUTS,
-		UidMappings:                []syscall.SysProcIDMap{{ContainerID: os.Getuid(), HostID: os.Getuid(), Size: 1}},
-		GidMappings:                []syscall.SysProcIDMap{{ContainerID: os.Getgid(), HostID: os.Getgid(), Size: 1}},
-		GidMappingsEnableSetgroups: false,
+	attr, err := sandboxAttr()
+	if err != nil {
+		return err
 	}
+	cmd.SysProcAttr = attr
 	cmd.WaitDelay = 200 * time.Millisecond
 	input, err := cmd.StdinPipe()
 	if err != nil {
