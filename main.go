@@ -21,7 +21,7 @@ import (
 	"time"
 )
 
-const version = "0.1.11"
+const version = "0.1.12"
 const staticLimit int64 = 2 << 20
 
 type actionRequest struct {
