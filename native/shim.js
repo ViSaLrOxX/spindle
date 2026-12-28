@@ -105,6 +105,11 @@
     const win = g.__parseHTML(html);
     const document = win.document;
     fixed("document", document);
+    for (const block of Array.from(document.querySelectorAll("noscript"))) {
+      const raw = typeof block.innerHTML === "string" ? block.innerHTML : block.textContent || "";
+      while (block.firstChild) block.removeChild(block.firstChild);
+      if (raw) block.appendChild(document.createTextNode(raw));
+    }
     for (const frame of document.querySelectorAll("iframe")) {
       const decline = () => {
         note("iframe content needs a browsing context this engine does not have");
@@ -554,7 +559,7 @@
   // properties it can compute. Anything else is recorded as unsupported, so a
   // page that needs a real cascade declines instead of guessing.
   const known = new Set(["display", "visibility", "width", "height", "padding", "padding-top", "padding-right", "padding-bottom", "padding-left", "margin", "margin-top", "margin-right", "margin-bottom", "margin-left", "border-width", "color", "font-size", "text-align", "position", "overflow", "opacity"]);
-  const defaults = { display: "block", visibility: "visible", position: "static", overflow: "visible", opacity: "1", color: "rgb(0, 0, 0)", "font-size": "16px", "font-style": "normal", "font-weight": "400", "line-height": "normal", "text-decoration-style": "solid", "text-decoration-thickness": "auto", "text-align": "start", width: "auto", height: "auto", float: "none", clear: "none", "z-index": "auto", "border-style": "none", "border-color": "rgb(0, 0, 0)", "text-decoration-line": "none", "letter-spacing": "normal", "word-spacing": "normal", transform: "none", "transition-duration": "0s", "list-style-type": "disc", "list-style-position": "outside", "outline-width": "0px", "outline-style": "none", "outline-offset": "0px" };
+  const defaults = { display: "block", visibility: "visible", "background-color": "rgba(0, 0, 0, 0)", position: "static", overflow: "visible", opacity: "1", color: "rgb(0, 0, 0)", "font-size": "16px", "font-style": "normal", "font-weight": "400", "line-height": "normal", "text-decoration-style": "solid", "text-decoration-thickness": "auto", "text-align": "start", width: "auto", height: "auto", float: "none", clear: "none", "z-index": "auto", "border-style": "none", "border-color": "rgb(0, 0, 0)", "text-decoration-line": "none", "letter-spacing": "normal", "word-spacing": "normal", transform: "none", "transition-duration": "0s", "list-style-type": "disc", "list-style-position": "outside", "outline-width": "0px", "outline-style": "none", "outline-offset": "0px" };
   const inlineTags = new Set(["a", "span", "b", "i", "em", "strong", "code", "small", "label", "button", "img", "input", "select", "textarea", "br"]);
   const px = (value) => {
     if (value === undefined || value === null || value === "") return null;
@@ -790,16 +795,19 @@
     }
     out[name] = value;
   };
-  const declarations = (text) => {
+  const rootSelector = (selector) => /(^|,)\s*(:root|html)\s*(,|$)/.test(String(selector));
+  const declarations = (text, seedCustoms) => {
     const out = {};
     const parts = String(text).split(";");
-    for (const part of parts) {
-      const at = part.indexOf(":");
-      if (at < 0) continue;
-      const name = part.slice(0, at).trim().toLowerCase();
-      if (!name.startsWith("--")) continue;
-      const value = part.slice(at + 1).trim();
-      if (value) customs[name] = value;
+    if (seedCustoms) {
+      for (const part of parts) {
+        const at = part.indexOf(":");
+        if (at < 0) continue;
+        const name = part.slice(0, at).trim().toLowerCase();
+        if (!name.startsWith("--")) continue;
+        const value = part.slice(at + 1).trim();
+        if (value) customs[name] = value;
+      }
     }
     for (const part of parts) {
       const at = part.indexOf(":");
@@ -830,6 +838,7 @@
     return ids * 100 + classes * 10 + tags;
   };
   let styleCache = new WeakMap();
+  const rawFontSize = new WeakMap();
   let customs = {};
   const withVars = (value) => {
     if (typeof value !== "string" || !value.includes("var(")) return value;
@@ -924,7 +933,24 @@
     }
     const bare = piece.replace(/\[[^\]]*\]/g, "");
     if (bare.includes("+") || bare.includes("~")) return null;
-    const parts = piece.split(/\s+/);
+    const splitTop = (text) => {
+      const out = [];
+      let depth = 0;
+      let held = "";
+      for (const character of String(text)) {
+        if (character === "(" || character === "[") depth += 1;
+        if (character === ")" || character === "]") depth -= 1;
+        if (depth === 0 && /\s/.test(character)) {
+          if (held) out.push(held);
+          held = "";
+          continue;
+        }
+        held += character;
+      }
+      if (held) out.push(held);
+      return out;
+    };
+    const parts = splitTop(piece);
     if (parts.length > 1) {
       const rest = parts.slice(0, -1).join(" ");
       let held = element.parentElement;
@@ -1038,7 +1064,7 @@
     let seed;
     while ((seed = seedPattern.exec(cleaned))) {
       const selector = seed[1].trim();
-      if (!/(^|,)\s*(:root|html)\s*(,|$)/.test(selector)) continue;
+      if (!rootSelector(selector)) continue;
       for (const declaration of seed[2].split(";")) {
         const at = declaration.indexOf(":");
         if (at < 0) continue;
@@ -1049,7 +1075,7 @@
     }
     while ((match = pattern.exec(cleaned))) {
       const selectors = match[1].split(",").map((s) => s.trim()).filter(Boolean);
-      const body = declarations(match[2]);
+      const body = declarations(match[2], selectors.some(rootSelector));
       for (const selector of selectors) rules.push({ selector, body });
     }
     return rules;
@@ -1172,7 +1198,12 @@
   const colourProps = ["color", "background-color", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "border-color", "outline-color", "text-decoration-color", "caret-color"];
   const normaliseColour = (raw) => {
     const text = String(raw).trim().toLowerCase();
-    if (/^rgba?\(/.test(text)) return text.replace(/\s+/g, " ");
+    if (/^rgba?\(/.test(text)) {
+      const inner = text.slice(text.indexOf("(") + 1, text.lastIndexOf(")"));
+      const parts = inner.split(",").map((part) => part.trim());
+      if (parts.length === 4 && parts[3] !== "" && !Number.isNaN(Number(parts[3]))) parts[3] = String(Number(parts[3]));
+      return (parts.length === 4 ? "rgba" : "rgb") + "(" + parts.join(", ") + ")";
+    }
     const hex = /^#([0-9a-f]{3,8})$/.exec(text);
     if (hex) {
       let digits = hex[1];
@@ -1197,11 +1228,12 @@
       const r = Math.round((r1 + m) * 255);
       const g2 = Math.round((g1 + m) * 255);
       const b2 = Math.round((b1 + m) * 255);
-      return alpha >= 1 ? "rgb(" + r + ", " + g2 + ", " + b2 + ")" : "rgba(" + r + ", " + g2 + ", " + b2 + ", " + alpha + ")";
+      const alphaText = Number(alpha) === 0 ? "0" : String(Number(alpha)).replace(/^0\./, "0.");
+      return alpha >= 1 ? "rgb(" + r + ", " + g2 + ", " + b2 + ")" : "rgba(" + r + ", " + g2 + ", " + b2 + ", " + alphaText + ")";
     }
     if (colourNames[text]) {
       const [r, g, b, a] = colourNames[text];
-      return a === undefined ? "rgb(" + r + ", " + g + ", " + b + ")" : "rgba(" + r + ", " + g + ", " + b + ", " + a + ")";
+      return a === undefined ? "rgb(" + r + ", " + g + ", " + b + ")" : "rgba(" + r + ", " + g + ", " + b + ", " + String(Number(a)) + ")";
     }
     return raw;
   };
@@ -1222,6 +1254,20 @@
     if (!tokens.length) return String(raw);
     if (!tokens.some((token) => token.kind === "fn")) return '"' + tokens.map((token) => token.value).join("") + '"';
     return tokens.map((token) => (token.kind === "str" ? '"' + token.value + '"' : token.value)).join(" ");
+  };
+  const ruleKey = (selector) => {
+    let last = String(selector).trim();
+    const cut = Math.max(last.lastIndexOf(" "), last.lastIndexOf(">"), last.lastIndexOf("+"), last.lastIndexOf("~"));
+    if (cut >= 0) last = last.slice(cut + 1).trim();
+    const bare = last.replace(/::?[a-z-]+(\([^)]*\))?/gi, "").replace(/\[[^\]]*\]/g, "");
+    const key = {};
+    const tag = /^[a-z][a-z0-9-]*/i.exec(bare);
+    if (tag) key.keyTag = tag[0].toLowerCase();
+    const id = /#([A-Za-z0-9_-]+)/.exec(bare);
+    if (id) key.keyId = id[1];
+    const cls = /\.([A-Za-z0-9_-]+)/.exec(bare);
+    if (cls) key.keyClass = cls[1];
+    return key;
   };
   const pseudoStyle = (element, rules, pseudo) => {
     const name = pseudo.startsWith("::") ? pseudo : "::" + pseudo;
@@ -1252,8 +1298,18 @@
     const cached = styleCache.get(element);
     if (cached) return cached;
     const own = {};
+    const fastTag = element.tagName ? element.tagName.toLowerCase() : "";
+    const fastId = element.id || "";
+    const fastClasses = element.classList || null;
+    const mayMatch = (rule) => {
+      if (rule.keyTag && rule.keyTag !== fastTag) return false;
+      if (rule.keyId && rule.keyId !== fastId) return false;
+      if (rule.keyClass && !(fastClasses && fastClasses.contains(rule.keyClass))) return false;
+      return true;
+    };
     for (const rule of rules) {
       if (rule.selector.includes("::")) continue;
+      if (!mayMatch(rule)) continue;
       if (matchesSimple(element, rule.selector) !== true) continue;
       for (const [name, value] of Object.entries(rule.body)) {
         if (name.startsWith("!")) continue;
@@ -1268,6 +1324,7 @@
     if (inline) Object.assign(own, declarations(inline));
     for (const rule of rules) {
       if (rule.selector.includes("::")) continue;
+      if (!mayMatch(rule)) continue;
       if (matchesSimple(element, rule.selector) !== true) continue;
       for (const [name, value] of Object.entries(rule.body)) {
         if (!name.startsWith("!")) continue;
@@ -1292,24 +1349,30 @@
     const parent = element.parentElement;
     if (parent && parent.tagName) {
       const up = styleOf(parent, rules);
-      for (const name of inheritedProps) if (up[name] !== undefined) computed[name] = up[name];
+      for (const name of inheritedProps) {
+        if (name === "font-size" && rawFontSize.get(parent)) { computed[name] = rawFontSize.get(parent) + "px"; continue; }
+        if (up[name] !== undefined) computed[name] = up[name];
+      }
     }
     for (const [name, value] of Object.entries(own)) {
       const keyword = String(value).toLowerCase();
       if (keyword === "inherit" || (keyword === "unset" && inheritedProps.includes(name))) {
-        own[name] = computed[name];
+        const raw = name === "font-size" && parent && rawFontSize.get(parent);
+        if (raw) own[name] = raw + "px";
+        else if (computed[name] === undefined) delete own[name];
+        else own[name] = computed[name];
       } else if (keyword === "initial" || keyword === "unset") {
         own[name] = defaults[name] !== undefined ? defaults[name] : "initial";
       }
     }
-    const inheritedFontSize = Number.parseFloat(computed["font-size"]) || 16;
+    const inheritedFontSize = (parent && rawFontSize.get(parent)) || Number.parseFloat(computed["font-size"]) || 16;
     if (element.tagName) {
       const bare = element.tagName.toLowerCase();
       const heavy = /^h[1-6]$/.test(bare) || bare === "th" || bare === "b" || bare === "strong" || bare === "dt";
       if (heavy && own["font-weight"] === undefined) computed["font-weight"] = "700";
       const headingSizes = { h1: "2em", h2: "1.5em", h3: "1.17em", h4: "1em", h5: "0.83em", h6: "0.67em" };
       if (headingSizes[bare] && own["font-size"] === undefined) {
-        computed["font-size"] = Number((inheritedFontSize * parseFloat(headingSizes[bare])).toFixed(4)) + "px";
+        computed["font-size"] = Number((inheritedFontSize * parseFloat(headingSizes[bare])).toFixed(6)) + "px";
       }
       if (bare === "a" && element.hasAttribute("href") && own["text-decoration-line"] === undefined && own["text-decoration"] === undefined) {
         computed["text-decoration-line"] = "underline";
@@ -1319,13 +1382,14 @@
     if (element.tagName && own["font-size"] === undefined) {
       const tag = element.tagName.toLowerCase();
       if (tag === "rt") computed["font-size"] = inheritedFontSize / 2 + "px";
-      if (tag === "sub" || tag === "sup") computed["font-size"] = Number(((inheritedFontSize * 5) / 6).toFixed(4)) + "px";
+      if (tag === "sub" || tag === "sup") computed["font-size"] = Number(((inheritedFontSize * 5) / 6).toFixed(6)) + "px";
     }
     const emBase = Number.parseFloat(computed["font-size"]) || 16;
     const rootSize = () => {
       const root = g.document && g.document.documentElement;
       if (!root || root === element) return 16;
-      const size = Number.parseFloat(styleOf(root, rules)["font-size"]);
+      const raw = rawFontSize.get(root);
+      const size = raw || Number.parseFloat(styleOf(root, rules)["font-size"]);
       return Number.isFinite(size) ? size : 16;
     };
     const viewWidth = Number(g.innerWidth) || 1280;
@@ -1343,16 +1407,25 @@
       const vmin = /^([\d.]+)vmin$/.exec(text);
       if (vmin) computed[name] = (Number(vmin[1]) * Math.min(viewWidth, viewHeight)) / 100 + "px";
       const pt = /^([\d.]+)pt$/.exec(text);
-      if (pt) computed[name] = Number(((Number(pt[1]) * 4) / 3).toFixed(4)) + "px";
+      if (pt) computed[name] = Number(((Number(pt[1]) * 4) / 3).toFixed(6)) + "px";
       const vmax = /^([\d.]+)vmax$/.exec(text);
       if (vmax) computed[name] = (Number(vmax[1]) * Math.max(viewWidth, viewHeight)) / 100 + "px";
       if (name === "font-size") {
         const percent = /^([\d.]+)%$/.exec(text);
-        if (percent) computed[name] = Number(((Number(percent[1]) * inheritedFontSize) / 100).toFixed(4)) + "px";
+        if (percent) computed[name] = Number(((Number(percent[1]) * inheritedFontSize) / 100).toFixed(6)) + "px";
       }
     }
     for (const name of colourProps) {
       if (typeof computed[name] === "string") computed[name] = normaliseColour(computed[name]);
+    }
+    rawFontSize.set(element, Number.parseFloat(computed["font-size"]) || 16);
+    for (const name of Object.keys(computed)) {
+      const value = computed[name];
+      if (typeof value !== "string" || !/^-?[0-9.]+px$/.test(value)) continue;
+      const number = Number(value.slice(0, -2));
+      if (!Number.isFinite(number) || Number.isInteger(number)) continue;
+      const places = Math.max(0, 5 - Math.floor(Math.log10(Math.abs(number))));
+      computed[name] = Number(number.toFixed(Math.min(20, places))) + "px";
     }
     styleCache.set(element, computed);
     return computed;
@@ -1417,14 +1490,14 @@
     const collected = collectSheet(document);
     customs = {};
     for (const rule of collected) {
-      if (!/(^|,)\s*(:root|html)\s*(,|$)/.test(rule.selector)) continue;
+      if (!rootSelector(rule.selector)) continue;
       for (const [name, value] of Object.entries(rule.body)) if (name.startsWith("--")) customs[name] = value;
     }
     const statefulSheet = collected.some((rule) => /:(focus|focus-visible|focus-within|hover|active|visited|target)\b/.test(rule.selector));
     const rules = collected
       .map((rule, index) => ({ rule, index, score: specificity(rule.selector) }))
       .sort((a, b) => a.score - b.score || a.index - b.index)
-      .map((entry) => entry.rule);
+      .map((entry) => Object.assign(entry.rule, ruleKey(entry.rule.selector)));
     styleCache = new WeakMap();
     const sizeGetter = (name) => {
       const descriptor = {
