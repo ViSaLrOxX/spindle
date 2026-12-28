@@ -997,7 +997,8 @@
   };
   const parseSheet = (text, mediaMatches) => {
     const rules = [];
-    const cleaned = dropAtBlocks(stripConditionalBlocks(String(text), mediaMatches || (() => true)), "font-face|keyframes|-webkit-keyframes|page|counter-style|font-feature-values").replace(/\/\*[\s\S]*?\*\//g, "");
+    const uncommented = String(text).replace(/\/\*[\s\S]*?\*\//g, "");
+    const cleaned = dropAtBlocks(stripConditionalBlocks(uncommented, mediaMatches || (() => true)), "font-face|keyframes|-webkit-keyframes|page|counter-style|font-feature-values");
     const pattern = /([^{}]+)\{([^{}]*)\}/g;
     let match;
     while ((match = pattern.exec(cleaned))) {
@@ -1049,13 +1050,20 @@
   };
   const collectSheet = (document) => {
     const rules = [];
-    const importRules = (text, depth) => {
+    const importRules = (text, depth, base) => {
       const collected = [];
       const pattern = /@import\s+(?:url\(\s*(?:"([^"]+)"|'([^']+)'|([^)\s]+))\s*\)|"([^"]+)"|'([^']+)')\s*[^;]*;/gi;
       let match;
       while ((match = pattern.exec(text))) {
         if (depth > 4) break;
-        const href = match[1] || match[2] || match[3] || match[4] || match[5] || "";
+        let href = match[1] || match[2] || match[3] || match[4] || match[5] || "";
+        if (base && href && !/^[a-z]+:/i.test(href) && !href.startsWith("//")) {
+          try {
+            href = new URL(href, base).href;
+          } catch (error) {
+            href = href;
+          }
+        }
         let body = null;
         if (/^data:text\/css[,;]/i.test(href)) {
           const comma = href.indexOf(",");
@@ -1069,10 +1077,9 @@
           body = typeof g.__read === "function" ? g.__read(href) : null;
         }
         if (typeof body !== "string") {
-          note("imported stylesheet " + href + " was not available");
           continue;
         }
-        collected.push(...importRules(body, depth + 1));
+        collected.push(...importRules(body, depth + 1, base));
         collected.push(...parseSheet(body, sheetMedia));
       }
       return collected;
@@ -1091,8 +1098,16 @@
         note("stylesheet " + href + " was not available");
         continue;
       }
-      rules.push(...parseSheet(body, sheetMedia));
+      let absolute = href;
+      try {
+        absolute = new URL(href, document.baseURI || (g.location ? g.location.href : "")).href;
+      } catch (error) {
+        absolute = href;
+      }
+      rules.push(...importRules(body, 1, absolute));
+      rules.push(...parseSheet(body.replace(/@import[^;]+;/gi, ""), sheetMedia));
     }
+    styleCache = new WeakMap();
     return rules;
   };
   const inheritedProps = ["color", "font-size", "text-align", "font-family"];
