@@ -977,9 +977,27 @@
       out = out.slice(0, start) + (holds ? inner : "") + out.slice(end + 1);
     }
   };
+  const dropAtBlocks = (text, names) => {
+    const pattern = new RegExp("@(?:" + names + ")\\b", "i");
+    let out = String(text);
+    for (;;) {
+      const at = pattern.exec(out);
+      if (!at) return out;
+      const open = out.indexOf("{", at.index);
+      if (open < 0) return out.slice(0, at.index);
+      let depth = 1;
+      let i = open + 1;
+      while (i < out.length && depth > 0) {
+        if (out[i] === "{") depth += 1;
+        else if (out[i] === "}") depth -= 1;
+        i += 1;
+      }
+      out = out.slice(0, at.index) + out.slice(i);
+    }
+  };
   const parseSheet = (text, mediaMatches) => {
     const rules = [];
-    const cleaned = stripConditionalBlocks(String(text), mediaMatches || (() => true)).replace(/\/\*[\s\S]*?\*\//g, "");
+    const cleaned = dropAtBlocks(stripConditionalBlocks(String(text), mediaMatches || (() => true)), "font-face|keyframes|-webkit-keyframes|page|counter-style|font-feature-values").replace(/\/\*[\s\S]*?\*\//g, "");
     const pattern = /([^{}]+)\{([^{}]*)\}/g;
     let match;
     while ((match = pattern.exec(cleaned))) {
@@ -1362,7 +1380,6 @@
       },
     });
     fixed("getComputedStyle", (element, pseudo) => {
-      if (statefulSheet) styleCache = new WeakMap();
       const style = pseudo === undefined || pseudo === null || pseudo === "" ? styleOf(element, rules) : pseudoStyle(element, rules, String(pseudo));
       const used = (side) => {
         if (side === "width" && (style["min-width"] || style["max-width"])) {
@@ -2240,6 +2257,7 @@
       if (activeElement === next) return;
       const previous = activeElement;
       activeElement = next;
+      styleCache = new WeakMap();
       if (previous) {
         previous.dispatchEvent(new g.Event("blur"));
         previous.dispatchEvent(new g.Event("focusout", { bubbles: true }));
