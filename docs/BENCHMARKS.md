@@ -309,3 +309,16 @@ Document setup, same machine, one document per run, alternating:
 Real pages decline before their scripts for missing subresources, so their answers do not move; what changes is how much of the budget the setup spends. On the same pages the lane's time to decline went from 415 to 294 ms, 320 to 211 ms, 348 to 257 ms, 209 to 152 ms and 201 to 170 ms.
 
 The 278-page fixture corpus is unchanged: 205 answered, 73 declined, and after normalising the loopback port every page returns the same text, title, links and fields on both paths.
+
+## One engine at startup, the second after the first page, 29 December
+
+The worker used to prepare two engines as soon as it started. On a cold single page that second engine only competes with the first for the same CPUs, and the page cannot be answered until the first is ready. The worker now prepares one engine, answers the first page, and starts the second filler once that reply is written, which is what keeps a batch pipelined.
+
+Cold CLI, four fixture pages, alternating, twenty-four runs each:
+
+| Build | Median | Best |
+| --- | ---: | ---: |
+| Two engines prepared at startup | 25.11 ms | 22.62 ms |
+| One, then the second after the first page | 21.84 ms | 19.59 ms |
+
+The 278-page corpus is unchanged: 205 answered, 73 declined, median 5.78 ms per page in one batch process (5.87 ms before), and every answer identical.
