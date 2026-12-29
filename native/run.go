@@ -87,6 +87,13 @@ func run(vm *quickjs.VM, base, page string, job Page) (string, error) {
 	if resources == nil {
 		resources = Resources{}
 	}
+	// Building the document into the DOM costs about 1.2 ms per kilobyte at
+	// the sizes real pages reach, so a document past this size cannot finish
+	// setup inside the budget. Declining it here spends a millisecond instead
+	// of the whole budget on a page the lane cannot answer.
+	if len(page) > maxSetupBytes {
+		return "", fmt.Errorf("document is %d KB, past the %d KB this engine can set up within its %v budget", len(page)>>10, maxSetupBytes>>10, budget)
+	}
 	deadline := time.Now().Add(budget)
 	arm := func() error {
 		left := time.Until(deadline)

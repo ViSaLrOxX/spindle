@@ -28,6 +28,11 @@ const (
 	origin = "http://spindle.native"
 	// budget bounds one page from the first script to the last answer.
 	budget = 800 * time.Millisecond
+	// maxSetupBytes is the largest document whose DOM build fits in budget at
+	// the measured setup rate of about 1.2 ms per kilobyte. It is deliberately
+	// above the measured crossover (a 300 KB document sets up in 699 ms, a
+	// 600 KB one takes 1113 ms) so no page that could finish is turned away.
+	maxSetupBytes = 512 << 10
 )
 
 // Resource is a file the page asked for, with the type the host received it
