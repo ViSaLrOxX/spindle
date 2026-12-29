@@ -295,7 +295,9 @@ The 278-page fixture corpus is unchanged by the guard: 205 answered, 73 declined
 
 ## Building the document from the parser's tree, 29 December
 
-The lane parses the document in Go and then used to hand the markup to the page shim, which parsed it again in JavaScript. The shim now takes the tree the Go parser already produced, as a flat token stream, and builds its nodes from that. The markup path is still in the code as the reference the stream is measured against.
+The lane parses the document in Go and then used to hand the markup to the page shim, which parsed it again in JavaScript. From 32 KB up, the shim now takes the tree the Go parser already produced, as a flat token stream, and builds its nodes from that. Below 32 KB the markup path stays: the stream costs a little on both sides of the pipe, and a small document parses in JavaScript in less time than that costs. The markup path also stays in the code as the reference the stream is measured against.
+
+The 32 KB cut keeps the fixture corpus on the path it was measured on: 278 pages, 205 answered, 73 declined, median 5.81 ms per page before and 5.87 ms after, which is inside run-to-run noise, with every answer identical.
 
 Document setup, same machine, one document per run, alternating:
 
