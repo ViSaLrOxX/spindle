@@ -1,0 +1,643 @@
+{
+ "arstechnica.com": {
+  "reference": {
+   "r": "h1color:rgb(35,36,40)|h1size:16px|h1weight:700|h1display:block|pcolor:rgb(189,191,199)|psize:18px|acolor:rgb(255,78,0)|adecor:none|bg:rgb(233,234,237)|bcolor:rgb(35,36,40)|links:200|paras:42|lis:51|imgs:60|h2s:40"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1988.8,
+  "stderr": ""
+ },
+ "blog.cloudflare.com": {
+  "reference": {
+   "r": "h1color:rgb(17,17,17)|h1size:36px|h1weight:600|h1display:block|pcolor:rgb(38,38,38)|psize:18px|acolor:rgb(38,38,38)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(38,38,38)|links:226|paras:44|lis:110|imgs:42|h2s:27"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1503.2,
+  "stderr": ""
+ },
+ "developer.mozilla.org-en-US-docs-Web-API-Document-querySelector": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:40px|h1weight:400|h1display:block|pcolor:rgb(4,76,159)|psize:16px|acolor:rgb(4,76,159)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:364|paras:30|lis:326|imgs:0|h2s:7"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:40px|h1weight:400|h1display:block|pcolor:rgb(4,76,159)|psize:16px|acolor:rgb(4,76,159)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:364|paras:30|lis:326|imgs:0|h2s:7"
+  },
+  "ok": true,
+  "ms": 497.1,
+  "stderr": ""
+ },
+ "developer.mozilla.org-en-US-docs-Web-CSS-focus": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:40px|h1weight:400|h1display:block|pcolor:rgb(4,76,159)|psize:16px|acolor:rgb(4,76,159)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:1446|paras:16|lis:1518|imgs:0|h2s:9"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:40px|h1weight:400|h1display:block|pcolor:rgb(4,76,159)|psize:16px|acolor:rgb(4,76,159)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:1446|paras:16|lis:1518|imgs:0|h2s:9"
+  },
+  "ok": true,
+  "ms": 843.1,
+  "stderr": ""
+ },
+ "developer.mozilla.org-en-US-docs-Web-HTML-Element-table": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:40px|h1weight:400|h1display:block|pcolor:rgb(4,76,159)|psize:16px|acolor:rgb(4,76,159)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:599|paras:82|lis:429|imgs:1|h2s:11"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:40px|h1weight:400|h1display:block|pcolor:rgb(4,76,159)|psize:16px|acolor:rgb(4,76,159)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:599|paras:82|lis:429|imgs:1|h2s:11"
+  },
+  "ok": true,
+  "ms": 635.8,
+  "stderr": ""
+ },
+ "doc.rust-lang.org-book-ch01-01-installation.html": {
+  "reference": {
+   "r": "h1color:rgb(116,116,116)|h1size:24px|h1weight:200|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,238)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:22|paras:31|lis:6|imgs:0|h2s:2"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1181.1,
+  "stderr": ""
+ },
+ "docs.python.org-3-library-json.html": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:400|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,144,192)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:219|paras:187|lis:89|imgs:3|h2s:5"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1513.5,
+  "stderr": ""
+ },
+ "en.wikipedia.org-wiki-Bzip2": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,238)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:619|paras:33|lis:419|imgs:13|h2s:8"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1534.7,
+  "stderr": ""
+ },
+ "en.wikipedia.org-wiki-Go_-programming_language": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,238)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:1310|paras:91|lis:598|imgs:16|h2s:14"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2232.5,
+  "stderr": ""
+ },
+ "en.wikipedia.org-wiki-Linux_kernel": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,238)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:3193|paras:165|lis:1117|imgs:38|h2s:14"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2393.7,
+  "stderr": ""
+ },
+ "en.wikipedia.org-wiki-QuickJS": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,238)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:970|paras:9|lis:315|imgs:7|h2s:6"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1860.9,
+  "stderr": ""
+ },
+ "github.blog": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(88,99,91)|psize:16px|acolor:rgb(255,255,255)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:199|paras:112|lis:153|imgs:26|h2s:11"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1549.5,
+  "stderr": ""
+ },
+ "go.dev-blog-go1.22": {
+  "reference": {
+   "r": "h1color:rgb(32,34,36)|h1size:16px|h1weight:700|h1display:block|pcolor:rgb(110,112,114)|psize:14px|acolor:rgb(0,125,156)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:108|paras:31|lis:47|imgs:23|h2s:3"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(32,34,36)|h1size:16px|h1weight:700|h1display:block|pcolor:rgb(110,112,114)|psize:14px|acolor:rgb(0,125,156)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:108|paras:31|lis:47|imgs:23|h2s:3"
+  },
+  "ok": true,
+  "ms": 389.1,
+  "stderr": ""
+ },
+ "go.dev-doc-effective_go": {
+  "reference": {
+   "r": "h1color:rgb(32,34,36)|h1size:36px|h1weight:700|h1display:block|pcolor:rgb(110,112,114)|psize:14px|acolor:rgb(0,125,156)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:123|paras:297|lis:51|imgs:23|h2s:16"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(32,34,36)|h1size:36px|h1weight:700|h1display:block|pcolor:rgb(110,112,114)|psize:14px|acolor:rgb(0,125,156)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:123|paras:297|lis:51|imgs:23|h2s:16"
+  },
+  "ok": true,
+  "ms": 526.3,
+  "stderr": ""
+ },
+ "go.dev-doc-faq": {
+  "reference": {
+   "r": "h1color:rgb(32,34,36)|h1size:36px|h1weight:700|h1display:block|pcolor:rgb(110,112,114)|psize:14px|acolor:rgb(0,125,156)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:215|paras:304|lis:53|imgs:29|h2s:15"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(32,34,36)|h1size:36px|h1weight:700|h1display:block|pcolor:rgb(110,112,114)|psize:14px|acolor:rgb(0,125,156)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:215|paras:304|lis:53|imgs:29|h2s:15"
+  },
+  "ok": true,
+  "ms": 513.4,
+  "stderr": ""
+ },
+ "httpd.apache.org": {
+  "reference": {
+   "r": "h1color:rgb(0,51,102)|h1size:13px|h1weight:700|h1display:block|pcolor:rgb(0,51,102)|psize:13px|acolor:rgb(0,115,199)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,51,102)|links:67|paras:12|lis:34|imgs:2|h2s:0"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,51,102)|h1size:13px|h1weight:700|h1display:block|pcolor:rgb(0,51,102)|psize:13px|acolor:rgb(0,115,199)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,51,102)|links:67|paras:12|lis:34|imgs:2|h2s:0"
+  },
+  "ok": true,
+  "ms": 73.6,
+  "stderr": ""
+ },
+ "httpd.apache.org-docs-2.4-getting-started.html": {
+  "reference": {
+   "r": "h1color:rgb(11,31,51)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(43,58,69)|psize:13.12px|acolor:rgb(157,180,204)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(43,58,69)|links:68|paras:34|lis:11|imgs:14|h2s:6"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1164.3,
+  "stderr": ""
+ },
+ "lwn.net": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,0)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:93|paras:82|lis:17|imgs:2|h2s:20"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,0)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:93|paras:82|lis:17|imgs:2|h2s:20"
+  },
+  "ok": true,
+  "ms": 101.9,
+  "stderr": ""
+ },
+ "lwn.net-Articles": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,0)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:88|paras:94|lis:15|imgs:2|h2s:21"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,0)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:88|paras:94|lis:15|imgs:2|h2s:21"
+  },
+  "ok": true,
+  "ms": 94.5,
+  "stderr": ""
+ },
+ "martinfowler.com": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,238)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:221|paras:104|lis:10|imgs:8|h2s:23"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1126.9,
+  "stderr": ""
+ },
+ "news.ycombinator.com": {
+  "reference": {
+   "r": "acolor:rgb(0,0,0)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(130,130,130)|links:198|paras:0|lis:0|imgs:2|h2s:0"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "acolor:rgb(0,0,0)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(130,130,130)|links:198|paras:0|lis:0|imgs:2|h2s:0"
+  },
+  "ok": true,
+  "ms": 238.6,
+  "stderr": ""
+ },
+ "nginx.org-en": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:48px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,177,64)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:110|paras:16|lis:84|imgs:2|h2s:1"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:48px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,177,64)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:110|paras:16|lis:84|imgs:2|h2s:1"
+  },
+  "ok": true,
+  "ms": 57.3,
+  "stderr": ""
+ },
+ "nginx.org-en-docs-beginners_guide.html": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:48px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,177,64)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:48|paras:47|lis:24|imgs:2|h2s:1"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:48px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,177,64)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:48|paras:47|lis:24|imgs:2|h2s:1"
+  },
+  "ok": true,
+  "ms": 64.1,
+  "stderr": ""
+ },
+ "pkg.go.dev-net-http": {
+  "reference": {
+   "r": "h1color:rgb(32,34,36)|h1size:24px|h1weight:600|h1display:block|pcolor:rgb(110,112,114)|psize:14px|acolor:rgb(0,125,156)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(32,34,36)|links:2042|paras:460|lis:512|imgs:55|h2s:8"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2134.4,
+  "stderr": ""
+ },
+ "slashdot.org": {
+  "reference": {
+   "r": "pcolor:rgb(0,0,0)|psize:13px|acolor:rgb(0,102,102)|adecor:none|bg:rgb(204,204,204)|bcolor:rgb(0,0,0)|links:250|paras:4|lis:67|imgs:20|h2s:24"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1794.4,
+  "stderr": ""
+ },
+ "stripe.com-docs-api": {
+  "reference": {
+   "r": "h1color:rgb(26,44,68)|h1size:24px|h1weight:700|h1display:flex|pcolor:rgb(26,44,68)|psize:14px|acolor:rgb(0,0,238)|adecor:underline|bg:rgb(244,247,250)|bcolor:rgb(26,44,68)|links:201|paras:23|lis:32|imgs:0|h2s:2"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2325.1,
+  "stderr": ""
+ },
+ "www.arduino.cc": {
+  "reference": {
+   "r": "h1color:rgb(255,255,255)|h1size:43.52px|h1weight:700|h1display:block|pcolor:rgb(201,210,210)|psize:14px|acolor:rgb(44,53,58)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(23,30,33)|links:88|paras:12|lis:4|imgs:40|h2s:1"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2012.9,
+  "stderr": ""
+ },
+ "www.bbc.co.uk-news": {
+  "reference": {
+   "r": "h1color:rgb(24,24,24)|h1size:44px|h1weight:700|h1display:block|pcolor:rgb(24,24,24)|psize:18px|acolor:rgb(0,0,0)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:287|paras:132|lis:370|imgs:128|h2s:17"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2079.7,
+  "stderr": ""
+ },
+ "www.bbc.co.uk-news-technology": {
+  "reference": {
+   "r": "h1color:rgb(24,24,24)|h1size:44px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,0)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:138|paras:30|lis:151|imgs:28|h2s:1"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(24,24,24)|h1size:44px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,0)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:138|paras:30|lis:151|imgs:28|h2s:1"
+  },
+  "ok": true,
+  "ms": 590.2,
+  "stderr": ""
+ },
+ "www.debian.org": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:33px|h1weight:400|h1display:block|pcolor:rgb(34,34,34)|psize:11.25px|acolor:rgb(0,53,199)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:37|paras:13|lis:4|imgs:16|h2s:11"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:33px|h1weight:400|h1display:block|pcolor:rgb(34,34,34)|psize:11.25px|acolor:rgb(0,53,199)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:37|paras:13|lis:4|imgs:16|h2s:11"
+  },
+  "ok": true,
+  "ms": 103.5,
+  "stderr": ""
+ },
+ "www.debian.org-intro-about": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:28.8px|h1weight:400|h1display:block|pcolor:rgb(34,34,34)|psize:12px|acolor:rgb(0,53,199)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:98|paras:39|lis:44|imgs:1|h2s:12"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:28.8px|h1weight:400|h1display:block|pcolor:rgb(34,34,34)|psize:12px|acolor:rgb(0,53,199)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:98|paras:39|lis:44|imgs:1|h2s:12"
+  },
+  "ok": true,
+  "ms": 81.1,
+  "stderr": ""
+ },
+ "www.debian.org-releases-stable": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:28.8px|h1weight:400|h1display:block|pcolor:rgb(34,34,34)|psize:12px|acolor:rgb(0,53,199)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:62|paras:15|lis:40|imgs:1|h2s:0"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:28.8px|h1weight:400|h1display:block|pcolor:rgb(34,34,34)|psize:12px|acolor:rgb(0,53,199)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:62|paras:15|lis:40|imgs:1|h2s:0"
+  },
+  "ok": true,
+  "ms": 74.6,
+  "stderr": ""
+ },
+ "www.gnu.org-home.en.html": {
+  "reference": {
+   "r": "pcolor:rgb(34,34,34)|psize:16px|acolor:rgb(0,68,153)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:116|paras:54|lis:27|imgs:13|h2s:4"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "pcolor:rgb(34,34,34)|psize:16px|acolor:rgb(0,68,153)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:116|paras:54|lis:27|imgs:13|h2s:4"
+  },
+  "ok": true,
+  "ms": 142.7,
+  "stderr": ""
+ },
+ "www.gnu.org-licenses-gpl-3.0.html": {
+  "reference": {
+   "r": "pcolor:rgb(34,34,34)|psize:16px|acolor:rgb(0,68,153)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:74|paras:97|lis:40|imgs:5|h2s:1"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "pcolor:rgb(34,34,34)|psize:16px|acolor:rgb(0,68,153)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:74|paras:97|lis:40|imgs:5|h2s:1"
+  },
+  "ok": true,
+  "ms": 128.6,
+  "stderr": ""
+ },
+ "www.gnu.org-philosophy-free-software-even-more-important.html": {
+  "reference": {
+   "r": "pcolor:rgb(34,34,34)|psize:16px|acolor:rgb(0,68,153)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:83|paras:55|lis:21|imgs:5|h2s:1"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "pcolor:rgb(34,34,34)|psize:16px|acolor:rgb(0,68,153)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:83|paras:55|lis:21|imgs:5|h2s:1"
+  },
+  "ok": true,
+  "ms": 120.8,
+  "stderr": ""
+ },
+ "www.gnu.org-philosophy-free-sw.html": {
+  "reference": {
+   "r": "pcolor:rgb(34,34,34)|psize:16px|acolor:rgb(0,68,153)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:151|paras:66|lis:43|imgs:5|h2s:1"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "pcolor:rgb(34,34,34)|psize:16px|acolor:rgb(0,68,153)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(34,34,34)|links:151|paras:66|lis:43|imgs:5|h2s:1"
+  },
+  "ok": true,
+  "ms": 147.4,
+  "stderr": ""
+ },
+ "www.haiku-os.org": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(0,0,238)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:145|paras:46|lis:54|imgs:8|h2s:16"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1673.4,
+  "stderr": ""
+ },
+ "www.infoq.com": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:38px|h1weight:700|h1display:none|pcolor:rgb(34,34,34)|psize:14px|acolor:rgb(14,94,241)|adecor:underline|bg:rgb(245,247,248)|bcolor:rgb(0,0,0)|links:356|paras:27|lis:188|imgs:42|h2s:9"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2134.5,
+  "stderr": ""
+ },
+ "www.kernel.org": {
+  "reference": {
+   "r": "h1color:rgb(51,41,10)|h1size:48px|h1weight:700|h1display:block|acolor:rgb(44,29,0)|adecor:none|bg:rgb(240,237,227)|bcolor:rgb(51,41,10)|links:97|paras:0|lis:24|imgs:8|h2s:2"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(51,41,10)|h1size:48px|h1weight:700|h1display:block|acolor:rgb(44,29,0)|adecor:none|bg:rgb(240,237,227)|bcolor:rgb(51,41,10)|links:97|paras:0|lis:24|imgs:8|h2s:2"
+  },
+  "ok": true,
+  "ms": 112.2,
+  "stderr": ""
+ },
+ "www.kernel.org-category-about.html": {
+  "reference": {
+   "r": "h1color:rgb(51,41,10)|h1size:48px|h1weight:700|h1display:block|pcolor:rgb(130,122,94)|psize:12.8px|acolor:rgb(44,29,0)|adecor:none|bg:rgb(240,237,227)|bcolor:rgb(51,41,10)|links:56|paras:17|lis:31|imgs:7|h2s:6"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(51,41,10)|h1size:48px|h1weight:700|h1display:block|pcolor:rgb(130,122,94)|psize:12.8px|acolor:rgb(44,29,0)|adecor:none|bg:rgb(240,237,227)|bcolor:rgb(51,41,10)|links:56|paras:17|lis:31|imgs:7|h2s:6"
+  },
+  "ok": true,
+  "ms": 70.5,
+  "stderr": ""
+ },
+ "www.mit.edu": {
+  "reference": {
+   "r": "h1color:rgb(255,255,255)|h1size:47.2226px|h1weight:600|h1display:block|pcolor:rgb(0,0,0)|psize:15.1113px|acolor:rgb(255,255,255)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:66|paras:9|lis:44|imgs:7|h2s:2"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1974.4,
+  "stderr": ""
+ },
+ "www.nationalarchives.gov.uk": {
+  "reference": {
+   "r": "h1color:rgb(1,1,1)|h1size:64px|h1weight:500|h1display:block|pcolor:rgb(52,51,56)|psize:19px|acolor:rgb(0,95,163)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(52,51,56)|links:60|paras:24|lis:38|imgs:6|h2s:14"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(1,1,1)|h1size:64px|h1weight:500|h1display:block|pcolor:rgb(52,51,56)|psize:19px|acolor:rgb(0,95,163)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(52,51,56)|links:60|paras:24|lis:38|imgs:6|h2s:14"
+  },
+  "ok": true,
+  "ms": 527.0,
+  "stderr": ""
+ },
+ "www.phoronix.com": {
+  "reference": {
+   "r": "h1color:rgb(18,18,18)|h1size:25px|h1weight:400|h1display:block|pcolor:rgb(18,18,18)|psize:14px|acolor:rgb(52,135,85)|adecor:none|bg:rgb(85,85,85)|bcolor:rgb(0,0,0)|links:246|paras:56|lis:25|imgs:27|h2s:5"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 1214.5,
+  "stderr": ""
+ },
+ "www.postgresql.org": {
+  "reference": {
+   "r": "h1color:rgb(255,255,255)|h1size:40px|h1weight:600|h1display:block|pcolor:rgb(0,0,0)|psize:15.3333px|acolor:rgba(0,0,0,0.9)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:92|paras:19|lis:55|imgs:9|h2s:8"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(255,255,255)|h1size:40px|h1weight:600|h1display:block|pcolor:rgb(0,0,0)|psize:15.3333px|acolor:rgba(0,0,0,0.9)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:92|paras:19|lis:55|imgs:9|h2s:8"
+  },
+  "ok": true,
+  "ms": 527.1,
+  "stderr": ""
+ },
+ "www.postgresql.org-about": {
+  "reference": {
+   "r": "h1color:rgb(51,103,145)|h1size:30.6667px|h1weight:600|h1display:block|pcolor:rgb(0,0,0)|psize:15.3333px|acolor:rgba(0,0,0,0.9)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:53|paras:21|lis:71|imgs:2|h2s:6"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(51,103,145)|h1size:30.6667px|h1weight:600|h1display:block|pcolor:rgb(0,0,0)|psize:15.3333px|acolor:rgba(0,0,0,0.9)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:53|paras:21|lis:71|imgs:2|h2s:6"
+  },
+  "ok": true,
+  "ms": 489.3,
+  "stderr": ""
+ },
+ "www.postgresql.org-docs-current-sql-select.html": {
+  "reference": {
+   "r": "pcolor:rgb(0,0,0)|psize:14.4px|acolor:rgba(0,0,0,0.9)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:93|paras:195|lis:23|imgs:1|h2s:7"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "pcolor:rgb(0,0,0)|psize:14.4px|acolor:rgba(0,0,0,0.9)|adecor:none|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:93|paras:195|lis:23|imgs:1|h2s:7"
+  },
+  "ok": true,
+  "ms": 669.6,
+  "stderr": ""
+ },
+ "www.python.org": {
+  "reference": {
+   "r": "h1color:rgb(255,211,67)|h1size:21px|h1weight:400|h1display:block|pcolor:rgb(230,230,230)|psize:16px|acolor:rgb(153,153,153)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(68,68,68)|links:215|paras:23|lis:165|imgs:1|h2s:9"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2051.0,
+  "stderr": ""
+ },
+ "www.rust-lang.org": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:96px|h1weight:300|h1display:block|pcolor:rgb(0,0,0)|psize:27px|acolor:rgb(0,0,0)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:35|paras:18|lis:17|imgs:9|h2s:6"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:96px|h1weight:300|h1display:block|pcolor:rgb(0,0,0)|psize:27px|acolor:rgb(0,0,0)|adecor:none|bg:rgb(255,255,255)|bcolor:rgb(0,0,0)|links:35|paras:18|lis:17|imgs:9|h2s:6"
+  },
+  "ok": true,
+  "ms": 188.4,
+  "stderr": ""
+ },
+ "www.sqlite.org": {
+  "reference": {
+   "r": "pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(4,74,100)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:89|paras:3|lis:68|imgs:5|h2s:0"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(4,74,100)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:89|paras:3|lis:68|imgs:5|h2s:0"
+  },
+  "ok": true,
+  "ms": 57.6,
+  "stderr": ""
+ },
+ "www.sqlite.org-about.html": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(4,74,100)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:57|paras:8|lis:29|imgs:1|h2s:0"
+  },
+  "stable": true,
+  "state": "native",
+  "answer": {
+   "r": "h1color:rgb(0,0,0)|h1size:32px|h1weight:700|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(4,74,100)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:57|paras:8|lis:29|imgs:1|h2s:0"
+  },
+  "ok": true,
+  "ms": 49.1,
+  "stderr": ""
+ },
+ "www.sqlite.org-lang_select.html": {
+  "reference": {
+   "r": "h1color:rgb(4,74,100)|h1size:32px|h1weight:400|h1display:block|pcolor:rgb(0,0,0)|psize:16px|acolor:rgb(4,74,100)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:285|paras:251|lis:53|imgs:1|h2s:10"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2225.5,
+  "stderr": ""
+ },
+ "www.theregister.com": {
+  "reference": {
+   "r": "h1color:rgb(51,51,51)|h1size:44.2px|h1weight:200|h1display:block|pcolor:rgb(34,34,34)|psize:28px|acolor:rgb(0,0,0)|adecor:underline|bg:rgb(255,255,255)|bcolor:rgb(51,51,51)|links:624|paras:533|lis:277|imgs:275|h2s:257"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2456.5,
+  "stderr": ""
+ },
+ "www.wired.com": {
+  "reference": {
+   "r": "h1color:rgb(0,0,0)|h1size:38px|h1weight:700|h1display:none|pcolor:rgb(255,255,255)|psize:18px|acolor:rgb(26,26,26)|adecor:underline|bg:rgba(0,0,0,0)|bcolor:rgb(0,0,0)|links:160|paras:11|lis:56|imgs:62|h2s:36"
+  },
+  "stable": true,
+  "state": "declined",
+  "answer": null,
+  "ok": null,
+  "ms": 2347.4,
+  "stderr": ""
+ }
+}
