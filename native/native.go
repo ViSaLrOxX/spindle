@@ -119,7 +119,13 @@ func RenderOn(vm *quickjs.VM, page Page) (map[string]string, error) {
 	if err := html.Render(&normalised, parsed); err != nil {
 		return nil, err
 	}
-	markup, err := run(vm, page.URL, normalised.String(), page)
+	document := normalised.String()
+	if useTree {
+		if payload, err := treePayload(parsed); err == nil {
+			document = payload
+		}
+	}
+	markup, err := run(vm, page.URL, document, page)
 	if err != nil {
 		return nil, err
 	}
@@ -137,7 +143,13 @@ func Document(vm *quickjs.VM, page Page) (string, error) {
 	if err := html.Render(&normalised, parsed); err != nil {
 		return "", err
 	}
-	return run(vm, page.URL, normalised.String(), page)
+	document := normalised.String()
+	if useTree {
+		if payload, err := treePayload(parsed); err == nil {
+			document = payload
+		}
+	}
+	return run(vm, page.URL, document, page)
 }
 
 // Extract answers the requested fields from an already-rendered document.
