@@ -292,3 +292,18 @@ That is roughly 1.2 to 2.3 ms per kilobyte, so a document past about 350 KB cann
 Two runs each, alternating, page fetched once and served over loopback. The small page is unchanged, which is the expected result: the guard only applies past 512 KB. The remaining time on the two large pages is the fetch, the Go-side parse and the re-render that happen before setup, not the engine.
 
 The 278-page fixture corpus is unchanged by the guard: 205 answered, 73 declined, and every answer identical to the previous build apart from the loopback port a page embeds in its own answer.
+
+## Building the document from the parser's tree, 29 December
+
+The lane parses the document in Go and then used to hand the markup to the page shim, which parsed it again in JavaScript. The shim now takes the tree the Go parser already produced, as a flat token stream, and builds its nodes from that. The markup path is still in the code as the reference the stream is measured against.
+
+Document setup, same machine, one document per run, alternating:
+
+| Document | Markup path | Tree path |
+| --- | ---: | ---: |
+| 97 KB | 235 ms and 226 ms | 161 ms and 170 ms |
+| 292 KB | 781 ms and 799 ms | 665 ms and 676 ms |
+
+Real pages decline before their scripts for missing subresources, so their answers do not move; what changes is how much of the budget the setup spends. On the same pages the lane's time to decline went from 415 to 294 ms, 320 to 211 ms, 348 to 257 ms, 209 to 152 ms and 201 to 170 ms.
+
+The 278-page fixture corpus is unchanged: 205 answered, 73 declined, and after normalising the loopback port every page returns the same text, title, links and fields on both paths.
