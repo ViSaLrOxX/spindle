@@ -235,3 +235,34 @@ Batch, one process, 278 pages: **6.55 ms per page**. Blood has no batch command,
 On a 60-page sample in the same session, three changes moved both numbers: the worker now starts before the document fetch so engine setup overlaps it, the worker keeps two prepared engines instead of one, and a field whose selector matches nothing now declines instead of returning a blank. Cold single page went from 19.95 to 19.16 ms and batch from 7.89 to 6.55 ms per page. Neither closes the gap to Blood, and nothing here claims it does: on this machine the cold path's fixed cost alone, process start plus fetch plus worker spawn, is about 5.2 ms, which is Blood's entire cold time.
 
 The phase split for the lane is unchanged in shape: fetch 1.35 ms, worker spawn 0.9 ms, engine 9.5 ms of which 8.9 ms is DOM and shim bytecode, JSON round trip 4.1 ms, page work 2.4 ms and process start 3 ms. Engine creation is still what both metrics are made of, and the only way to move it is a cheaper DOM library.
+
+## Fast lane, fifty-three public pages, 0.1.14
+
+The widest open-web measurement so far. Fifty-three public pages, fetched once with the stylesheets they link, served over loopback with a probe script injected, and answered once by the lane. Each page's Chromium reference was captured twice and the page was dropped if the two runs disagreed; all 53 were stable. A lane answer counts only when every field matches the Chromium reference after whitespace is squashed. No retries and no selection after the fact.
+
+| Result | Count |
+| --- | --- |
+| Pages measured | 53 |
+| Answered by the lane | 29 |
+| Declined, answered by Chromium | 24 |
+| Lane answers that disagreed with Chromium | 0 |
+
+The fixture corpus in the same build answers 209 of 278 pages with no disagreement.
+
+The 24 declines, by stated reason:
+
+| Reason | Pages |
+| --- | ---: |
+| Ran past the lane's 800 ms budget | 13 |
+| Needs a module loader | 2 |
+| A page script threw inside the lane's DOM | 2 |
+| A stylesheet or script the fetch did not get | 3 |
+| Needs layout the lane does not compute | 1 |
+| A selector the lane does not match | 1 |
+| Unclassified page error | 2 |
+
+The budget is the honest limit of this build. The lane answers in under a second or hands the page to Chromium, and the pages it hands over are the heavy ones: BBC News needs about 1 s of engine time on this machine, and a news site's home page several times that. Where a page is over budget the lane declines rather than answering slowly, so the numbers above understate what the engine can read and state exactly what it will answer.
+
+The three pages whose stylesheet or script did not arrive are declined on purpose. A browser renders without a missing stylesheet, but the lane cannot tell a missing file from one it failed to fetch, and answering from a page it only partly saw is how a reader gets a confident wrong answer.
+
+Raw per-page results: [Per-page results](../measurements/real-pages-53.json).
