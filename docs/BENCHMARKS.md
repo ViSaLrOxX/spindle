@@ -266,3 +266,29 @@ The budget is the honest limit of this build. The lane answers in under a second
 The three pages whose stylesheet or script did not arrive are declined on purpose. A browser renders without a missing stylesheet, but the lane cannot tell a missing file from one it failed to fetch, and answering from a page it only partly saw is how a reader gets a confident wrong answer.
 
 Raw per-page results: [Per-page results](../measurements/real-pages-53.json).
+
+## Setup cost against document size, 29 December
+
+The lane builds the document into its DOM before any page script runs, and that build is what a large page spends its budget on. Measured on the 0.1.14 build with the setup call timed directly, one document per run, on the same 2 vCPU Linux machine:
+
+| Document | Setup time |
+| --- | ---: |
+| 1.1 KB | 4.1 ms |
+| 10.5 KB | 23.1 ms |
+| 52 KB | 99.4 ms |
+| 100 KB | 158 ms |
+| 300 KB | 699 ms |
+| 600 KB | 1,113 ms |
+| 1,000 KB | 1,227 ms |
+
+That is roughly 1.2 to 2.3 ms per kilobyte, so a document past about 350 KB cannot finish setup inside the 800 ms budget, and the budget is then spent declining a page the lane could not answer. The lane now declines a document larger than 512 KB before building it, which is above the measured crossover so no page that could finish is turned away. On the same pages, before and after that change, the lane's own time to decline:
+
+| Page | Document | Before | After |
+| --- | ---: | ---: | ---: |
+| BBC News | 1,016 KB | 2,044 ms and 1,991 ms | 1,219 ms and 912 ms |
+| The Guardian UK | 1,812 KB | 966 ms and 964 ms | 183 ms and 164 ms |
+| Engadget | 103 KB | 406 ms and 347 ms | 360 ms and 531 ms |
+
+Two runs each, alternating, page fetched once and served over loopback. The small page is unchanged, which is the expected result: the guard only applies past 512 KB. The remaining time on the two large pages is the fetch, the Go-side parse and the re-render that happen before setup, not the engine.
+
+The 278-page fixture corpus is unchanged by the guard: 205 answered, 73 declined, and every answer identical to the previous build apart from the loopback port a page embeds in its own answer.
