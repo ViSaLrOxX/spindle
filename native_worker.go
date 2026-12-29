@@ -74,8 +74,13 @@ func askHost(reader *bufio.Reader, writer *bufio.Writer) func(string) (native.Re
 }
 
 func nativeWorker(input io.Reader, output io.Writer) error {
-	pool := newEngines(2)
+	// One engine is prepared up front: a cold single page pays for engine
+	// creation before it can answer, and a second engine prepared at the same
+	// time only competes with the first. A second filler starts once the first
+	// page is answered, which is what keeps a batch pipelined.
+	pool := newEngines(1)
 	defer pool.close()
+	grown := false
 	reader := bufio.NewReader(input)
 	writer := bufio.NewWriter(output)
 	defer writer.Flush()
@@ -118,6 +123,10 @@ func nativeWorker(input io.Reader, output io.Writer) error {
 		}
 		if flushErr := writer.Flush(); flushErr != nil {
 			return flushErr
+		}
+		if !grown {
+			grown = true
+			go pool.fill()
 		}
 		if err != nil {
 			return nil
