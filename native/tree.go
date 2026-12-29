@@ -58,6 +58,13 @@ func treePayload(root *html.Node) (string, error) {
 	return out.String(), nil
 }
 
-// useTree selects the token-stream document build. The markup path stays in
-// the code because it is the reference the stream is measured against.
-var useTree = true
+// treeFrom is the document size above which the shim builds from the token
+// stream instead of parsing markup again. Below it the markup path is cheaper:
+// the stream costs a little on both sides of the pipe, and small documents
+// parse in JavaScript in less time than that costs. 32 KB is above every page
+// in the fixture corpus (the largest is 840 bytes) and well below the sizes
+// where the stream measured faster.
+const treeFrom = 32 << 10
+
+// useTree reports whether a document of this size takes the token stream.
+func useTree(size int) bool { return size >= treeFrom }

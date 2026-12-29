@@ -120,7 +120,7 @@ func RenderOn(vm *quickjs.VM, page Page) (map[string]string, error) {
 		return nil, err
 	}
 	document := normalised.String()
-	if useTree {
+	if useTree(len(document)) {
 		if payload, err := treePayload(parsed); err == nil {
 			document = payload
 		}
@@ -144,7 +144,7 @@ func Document(vm *quickjs.VM, page Page) (string, error) {
 		return "", err
 	}
 	document := normalised.String()
-	if useTree {
+	if useTree(len(document)) {
 		if payload, err := treePayload(parsed); err == nil {
 			document = payload
 		}
