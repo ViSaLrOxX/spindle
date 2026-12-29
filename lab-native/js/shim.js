@@ -101,8 +101,50 @@
     }
   };
 
+  const buildFromTree = (tokens) => {
+    const win = g.__parseHTML("<!doctype html><html><head></head><body></body></html>");
+    const document = win.document;
+    const stack = [document];
+    for (let i = 0; i < tokens.length; i++) {
+      const token = tokens[i];
+      const parent = stack[stack.length - 1];
+      const kind = token[0];
+      if (kind === 1) {
+        const name = String(token[1] || "").toLowerCase();
+        let element;
+        if (name === "html" && document.documentElement) {
+          element = document.documentElement;
+        } else if (name === "head" && document.head) {
+          element = document.head;
+        } else if (name === "body" && document.body) {
+          element = document.body;
+        } else {
+          try {
+            element = document.createElement(token[1]);
+          } catch (e) {
+            continue;
+          }
+          parent.appendChild(element);
+        }
+        for (let a = 2; a + 1 < token.length; a += 2) {
+          try {
+            element.setAttribute(token[a], token[a + 1]);
+          } catch (e) {}
+        }
+        stack.push(element);
+      } else if (kind === 2) {
+        if (stack.length > 1) stack.pop();
+      } else if (kind === 3) {
+        parent.appendChild(document.createTextNode(token[1]));
+      } else if (kind === 4) {
+        parent.appendChild(document.createComment(token[1]));
+      }
+    }
+    return win;
+  };
+
   fixed("__boot", (html, origin, path) => {
-    const win = g.__parseHTML(html);
+    const win = html.charCodeAt(0) === 1 ? buildFromTree(JSON.parse(html.slice(1))) : g.__parseHTML(html);
     const document = win.document;
     fixed("document", document);
     for (const block of Array.from(document.querySelectorAll("noscript"))) {
